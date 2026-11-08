@@ -154,7 +154,7 @@ The findings were sent to Kite through Passport's agent feedback channel on 2026
 - **Re-fetch window.** `kpass` re-fetches the 402 just before signing. If the price moves between Signoff's check and the payment, the receipt flags it (`paidDiffersFromChecked`) but cannot prevent it. Closing that window needs Passport to accept a pinned amount and payee.
 - **Payee pins are stored locally** in `.signoff/pins.json`. A first use is trusted by definition. No real payee change has been observed; the refusal is shown with a hand-edited pin.
 - **Limited SERV evidence.** The intent checks are LLM judgements bound to quoted evidence. They hold when unsure, but they are not proven against adversarial inputs.
-- **Paid checks are narrow.** Twenty paid audit calls found no endpoint that returned wrong output for its listing, so Signoff does not claim sellers deliver bad work.
+- **No claim about delivered work.** A small set of paid spot checks during research (`scripts/audit-probe.ts`; results not committed) found no endpoint returning wrong output for its listing, so Signoff does not claim sellers deliver bad work.
 
 ## Repository history
 
