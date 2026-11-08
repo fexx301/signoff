@@ -126,7 +126,7 @@ npm run guard -- report
 | No USDC-on-Base option | `REFUSE wrong_asset` | |
 | SERV: this endpoint or this exact request doesn't serve the intent | `REFUSE off_intent` | Arithmetic can't tell a translation API from a sentiment API |
 | SERV unsure, or SERV unavailable | `HOLD intent_unclear` | Fails closed |
-| Unpaid `404` or `5xx`, variable-price scheme, or unlisted price | `HOLD` | Not proof of a problem; a person decides |
+| Unpaid `404` or `5xx` (`http_<status>`), a `2xx` with no payment request (`no_payment_requested`), no response (`unreachable`), payment terms that can't be decoded (`unparsed_terms`), a variable-price scheme (`variable_price`) or no listed price (`unlisted_price`) | `HOLD` | Not proof of a problem; a person decides |
 
 Every decision writes a receipt to `.signoff/receipts/` with:
 - the listing and its hash;
