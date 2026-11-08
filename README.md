@@ -6,6 +6,30 @@ A Kite Passport session caps *how much* an agent can spend. It doesn't check wha
 
 Built for SERV Hackathon 02, Kite track. It uses SERV Reasoning for intent checks and Kite Passport for payments.
 
+## How it works
+
+```mermaid
+flowchart LR
+  A["Agent wants to call a<br/>Kite catalog endpoint"] --> B["Signoff: unpaid request,<br/>read live 402 terms"]
+  B --> C{"Price and asset match the listing?<br/>Payee matches the pin, if any?"}
+  C -- no --> R["REFUSE<br/>nothing paid"]
+  C -- "can't tell" --> H["HOLD<br/>nothing paid"]
+  C -- yes --> D{"SERV: does this request<br/>serve the user's intent?"}
+  D -- no --> R
+  D -- unsure --> H
+  D -- yes --> P["ALLOW: pay through<br/>Kite Passport session"]
+  P --> S["SERV checks the reply;<br/>payee pinned on first payment"]
+  R & H & S --> E["Receipt JSON"]
+```
+
+In text:
+1. The agent names a catalog endpoint (and, optionally, the user's request as `--intent`).
+2. Signoff sends the request **without paying** and reads the endpoint's live x402 payment request (HTTP `402 Payment Required`): price, payee address and asset.
+3. It compares the price and asset with Kite's catalog listing, and the payee with the one pinned after the first successful payment (if any). A mismatch is a `REFUSE`. If it can't tell (no 402, terms it can't decode, a variable or unlisted price), it is a `HOLD`.
+4. If an intent is given, SERV Reasoning judges whether this exact request serves it. `no` is a `REFUSE`; `unsure` is a `HOLD`.
+5. Only on `ALLOW` does `pay` hand the call to `kpass session execute`, which pays within the user's Passport limits. Signoff then pins the payee and, if an intent was given, SERV checks the reply. `check` stops before paying and pins nothing.
+6. Every decision writes a JSON receipt.
+
 ## Demo (1:25)
 
 [![Signoff demo: Kite lists an endpoint at $0.001; Passport paid $0.002 on Base. Click to watch the 1:25 demo on YouTube.](media/signoff-demo-poster.jpg)](https://youtu.be/9GDkkxlrAGA)
