@@ -88,6 +88,18 @@ marked "works" and checked: 165
 
 `python3 -I scripts/free-audit.py` is safe (unpaid requests only) but superseded by `report`.
 
+## Event criteria and where the evidence is
+
+SERV Hackathon 02 judges creativity, user readiness and revenue potential, and asks every entry to use SERV Reasoning and name a track. This mapping is our own reading, not the organisers'.
+
+| Criterion | Where to look |
+|---|---|
+| Uses SERV Reasoning | [How SERV is used](#how-serv-is-used); `servFit()` in [`src/guard.ts`](src/guard.ts); SERV verdicts and quotes in the receipts in [`evidence/receipts/`](evidence/receipts/) |
+| Track: Kite | [How Kite Passport is used](#how-kite-passport-is-used); payments go through `kpass session execute` |
+| Creativity | The problem is measured on Kite's live catalog ([The problem](#the-problem-measured-on-kites-own-catalog), [`evidence/`](evidence/README.md)); payee pinning borrows SSH's trust-on-first-use |
+| User readiness | [Quick check](#quick-check-about-3-minutes-no-keys-nothing-paid); the agent skill in [`skills/signoff-guard/SKILL.md`](skills/signoff-guard/SKILL.md); three paid `ALLOW` calls on Base mainnet with receipts; MIT [license](LICENSE) |
+| Revenue potential | [Revenue](#revenue-a-plan-not-yet-tested-with-customers): a plan, not yet tested with customers |
+
 ## The problem, measured on Kite's own catalog
 
 Kite's discovery catalog lists each paid endpoint with a price and a state (`works`, `untested` or `broken`). Agents plan with those listed prices. The payment itself is whatever the endpoint's live `402 Payment Required` asks for, and Passport pays it as long as it fits under the session cap.
