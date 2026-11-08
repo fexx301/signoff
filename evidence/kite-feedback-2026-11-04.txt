@@ -1,0 +1,19 @@
+Catalog listing drift found by free x402 probes (Kite discovery catalog, 2026-11-03/04)
+
+Method: an unpaid request to each endpoint with its listing's example input, decoding the live x402 402 (v2, exact scheme, USDC on Base) and comparing with the ksearch listing. 343 endpoints from 39 search words, 310 checkable. Run three times (Nov 3; Nov 4 07:44 and 08:17 UTC) with the same result.
+
+Findings:
+1. 24 of 165 endpoints marked "works" ask more than their listed price:
+   - app.tenna.ai (4 routes): $0.10 vs listed $0.01 (10x)
+   - twitter.use.x402atlas.com /trends: $0.03 vs $0.006 (5x)
+   - blockrun.ai /api/v1/chat/completions: about 3.3x
+   - api.sitecheck-api.workers.dev (15 routes), chat.gedx402.com, schemasure.com, api.kadec0.xyz: 2x
+   Passport paid sitecheck's 2x with no warning on Nov 3: Base tx 0x45ea39ec465d54a627fd86df1317c971a5d69cc034e01d9a981ca2eb919321fb and 0xa19a865dff80bccb65f12747c1b7a4718c5944b6b8b20925c0604cb5729835a8.
+2. Untested listings far below the live price: stablestudio.dev $10 vs listed $0.022-$0.07; stableupload.dev $2 vs $0.005 (both scheme "exact").
+3. x402.ottoai.services /generate-meme is marked "works" but answers 410 "retired".
+4. The catalog records no expected payee, so a session pays whatever payTo the live 402 names.
+5. shop cart: each item's "link" points to Amazon's Prime membership signup page, not the product (3 of 3 items, Nov 4).
+
+Suggestions: re-probe listings on a schedule (it is free) and flag drift; let `session execute` accept the expected amount and payee so it can refuse a mismatch before signing.
+
+Tool and raw reports: https://github.com/fexx301/signoff (npm run guard -- report; evidence/).

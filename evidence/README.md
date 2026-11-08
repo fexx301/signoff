@@ -27,6 +27,13 @@ Every file here was written by the guard during real runs on 2026-11-04, against
 
 **About the SIMULATED-PIN receipt.** No real payee change was observed. To show the refusal live, the pinned payee in `.signoff/pins.json` was edited by hand to `0x1111…1111`, then a real check was run. The live 402 still named the real payee (`0xabf4…a9d0`), so the guard refused. The pin was restored afterwards.
 
+## Findings sent to Kite
+
+[`kite-feedback-2026-11-04.txt`](kite-feedback-2026-11-04.txt) is the exact text submitted with `kpass agent:feedback submit` on 2026-11-04 at 16:50 UTC (feedback id `feedback_c12f0394-e815-4cd7-ac6d-2ad634e2a9bf`). The channel is one-way, so no reply is recorded. Read it against the committed files with three notes:
+- It gives blockrun.ai as "about 3.3x"; both committed drift reports show 6.08x ($0.014116 against a listed $0.002321).
+- It mentions a Nov 3 run of the sample; only the two Nov 4 runs are committed here.
+- Its shop-cart observation (item 5) was made during research and has no committed artifact.
+
 ## Before the guard
 
 Plain Passport paid two sitecheck endpoints 2× their listed $0.001 on 2026-11-03, with no warning: [`0x45ea39ec…21fb`](https://basescan.org/tx/0x45ea39ec465d54a627fd86df1317c971a5d69cc034e01d9a981ca2eb919321fb) and [`0xa19a865d…35a8`](https://basescan.org/tx/0xa19a865dff80bccb65f12747c1b7a4718c5944b6b8b20925c0604cb5729835a8). Those runs used the research script `scripts/audit-probe.ts`, not the guard.
