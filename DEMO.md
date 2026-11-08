@@ -1,4 +1,8 @@
-# Demo script: Signoff (target 2:30, max 3:00)
+# Demo script: Signoff (planning draft)
+
+> This is the script written before recording. The recorded video is shorter (1:25) and its narration differs; for what the video actually says and shows, read [`media/signoff-demo-transcript.md`](media/signoff-demo-transcript.md).
+
+Original target: 2:30, max 3:00.
 
 **Setup before recording:**
 - A terminal at about 18pt font, plus a browser tab open on Basescan.
