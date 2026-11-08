@@ -59,7 +59,7 @@ describe("documentation", () => {
 
   it("has no broken relative links or anchors", () => {
     const slug = (h: string) => h.trim().toLowerCase().replace(/[^\w\- ]/g, "").replace(/ /g, "-");
-    for (const file of ["README.md", "evidence/README.md", "media/signoff-demo-transcript.md", "DEMO.md"]) {
+    for (const file of ["README.md", "evidence/README.md", "media/signoff-demo-transcript.md", "DEMO.md", "AGENTS.md"]) {
       const text = read(file);
       const anchors = new Set([...text.matchAll(/^#+ (.+)$/gm)].map((m) => slug(m[1]!)));
       for (const [, target] of text.matchAll(/\]\(([^)\s]+)\)/g)) {
