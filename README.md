@@ -28,7 +28,7 @@ Built for SERV Hackathon 02, Kite track. It uses SERV Reasoning for intent check
 
 Kite's discovery catalog lists each paid endpoint with a price and a state (`works`, `untested` or `broken`). Agents plan with those listed prices. The payment itself is whatever the endpoint's live `402 Payment Required` asks for, and Passport pays it as long as it fits under the session cap.
 
-On 2026-11-03 and again on 2026-11-04, we sent unpaid requests to a 343-endpoint keyword sample of the catalog and compared each live payment request with its listing:
+On 2026-11-04 we sent unpaid requests to a 343-endpoint keyword sample of the catalog, twice (07:44 and 08:17 UTC), and compared each live payment request with its listing. Both runs are committed in [`evidence/`](evidence/README.md) and gave the same counts:
 
 - **24 of 165 endpoints marked `works` asked more than their listed price**, mostly 2× and up to 10× (app.tenna.ai: $0.10 against a listed $0.01).
 - Endpoints marked `untested` asked up to **$10 against a listed $0.022** (stablestudio, 455×) and **$2 against $0.005** (stableupload, 400×). Both use the fixed `exact` payment scheme.
