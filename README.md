@@ -30,6 +30,12 @@ In text:
 5. Only on `ALLOW` does `pay` hand the call to `kpass session execute`, which pays within the user's Passport limits. Signoff then pins the payee and, if an intent was given, SERV checks the reply. `check` stops before paying and pins nothing.
 6. Every decision writes a JSON receipt.
 
+## Result
+
+- On Kite's live catalog, 24 of 165 endpoints marked `works` asked more than their listed price (a 343-endpoint sample, two committed runs on 2026-11-04).
+- The sitecheck call that plain Passport paid at 2× on Nov 3 was refused by Signoff before payment on Nov 4 ([receipt](evidence/receipts/2026-11-04T08-16-21-981Z-15fe9b33456ee3843e045c0d.json)).
+- Three paid `ALLOW` calls on Base mainnet, each with a receipt ([evidence index](evidence/README.md)).
+
 ## Demo (1:25)
 
 [![Signoff demo: Kite lists an endpoint at $0.001; Passport paid $0.002 on Base. Click to watch the 1:25 demo on YouTube.](media/signoff-demo-poster.jpg)](https://youtu.be/9GDkkxlrAGA)
