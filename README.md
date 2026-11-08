@@ -180,7 +180,8 @@ Requirements: Node 24. `check` and `report` also need Kite's CLI: `curl -fsSL ht
 npm ci
 cp .env.example .env.local      # set SERV_API_KEY for intent checks
 
-# Free: compare one endpoint's live terms with its listing
+# Free: compare one endpoint's live terms with its listing.
+# Without SERV_API_KEY this prints HOLD intent_unclear (exit 3); drop --intent to check price and payee only.
 npm run guard -- check 064eadae0eb4a78c7864f5f3 --body '{"value":"ff","from":16,"to":10}' \
   --intent "Convert the hex value ff to decimal"
 
