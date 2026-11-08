@@ -63,6 +63,21 @@ Steps 4–6 read live endpoints, so their output can change if a seller changes 
 
 Exit codes: `0` allow or paid, `2` refused, `3` held, `1` error.
 
+### Longer check: the catalog report (about 1 minute, can run in the background)
+
+`npm run -s guard -- report` sends about 343 unpaid requests to third-party endpoints (12 at a time) and takes about 50 seconds. It pays nothing. It prints a summary and writes every row to `.signoff/report-<time>.json`. The committed Nov 4 run printed:
+
+```
+343 endpoints from 39 search words; 310 checked, 33 skipped
+marked "works" and checked: 165
+  price_drift: 24
+  retired: 1
+  ...
+  454.5x  POST stablestudio.dev /api/generate/grok/edit  listed $0.022 asks $10  [untested]
+```
+
+`price_drift` under `marked "works"` is the "24 of 165" figure. A rerun queries the live catalog, so its counts can differ by a few as sellers change prices; the committed files [`evidence/drift-report-2026-11-04.json`](evidence/drift-report-2026-11-04.json) and [`evidence/drift-report-2026-11-04-0817.json`](evidence/drift-report-2026-11-04-0817.json) are the reference for the published numbers. In a sandbox with restricted network access, expect more skipped rows (catalog lookup failed) or `unreachable` holds (endpoint not reached).
+
 ## The problem, measured on Kite's own catalog
 
 Kite's discovery catalog lists each paid endpoint with a price and a state (`works`, `untested` or `broken`). Agents plan with those listed prices. The payment itself is whatever the endpoint's live `402 Payment Required` asks for, and Passport pays it as long as it fits under the session cap.
