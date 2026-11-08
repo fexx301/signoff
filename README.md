@@ -78,6 +78,16 @@ marked "works" and checked: 165
 
 `price_drift` under `marked "works"` is the "24 of 165" figure. A rerun queries the live catalog, so its counts can differ by a few as sellers change prices; the committed files [`evidence/drift-report-2026-11-04.json`](evidence/drift-report-2026-11-04.json) and [`evidence/drift-report-2026-11-04-0817.json`](evidence/drift-report-2026-11-04-0817.json) are the reference for the published numbers. In a sandbox with restricted network access, expect more skipped rows (catalog lookup failed) or `unreachable` holds (endpoint not reached).
 
+### Don't run these during a review
+
+| Command | Why |
+|---|---|
+| `npm run guard -- pay …` | Spends real USDC on Base mainnet from the owner's Kite Passport session (on `ALLOW`). It uses the Passport login in `PASSPORT_DIR` (default: the current folder). Use `check` instead: same decision, nothing paid. |
+| `tsx scripts/audit-probe.ts` | Research script that pays catalog endpoints through a Passport session. It produced the Nov 3 transactions. |
+| `tsx scripts/arbiter-probe.ts` | Research script that signs a proposal to Kite's dev runtime with a local key file (`.kite-passport/keys/probe-buyer.key`, not in the repo). No money moves, but it needs the owner's Passport folder. |
+
+`python3 -I scripts/free-audit.py` is safe (unpaid requests only) but superseded by `report`.
+
 ## The problem, measured on Kite's own catalog
 
 Kite's discovery catalog lists each paid endpoint with a price and a state (`works`, `untested` or `broken`). Agents plan with those listed prices. The payment itself is whatever the endpoint's live `402 Payment Required` asks for, and Passport pays it as long as it fits under the session cap.
@@ -162,6 +172,7 @@ cp .env.example .env.local      # set SERV_API_KEY for intent checks
 npm run guard -- check 064eadae0eb4a78c7864f5f3 --body '{"value":"ff","from":16,"to":10}' \
   --intent "Convert the hex value ff to decimal"
 
+# Spends real USDC on Base mainnet on ALLOW (see "Don't run these during a review").
 # Pays only on ALLOW. PASSPORT_DIR is the folder holding your Passport login
 # and an approved session (kpass session create ...); it defaults to the current folder.
 PASSPORT_DIR=~/my-passport npm run guard -- pay 064eadae0eb4a78c7864f5f3 \
