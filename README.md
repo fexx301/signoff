@@ -46,7 +46,22 @@ In text:
 | 24 of 165 `works` endpoints asked more than listed | `report()` in [`src/guard.ts`](src/guard.ts) | [`evidence/drift-report-*.json`](evidence/); rerun free with `npm run guard -- report` (live numbers will move as the catalog changes) |
 | Plain Passport paid 2× silently; the guard's paid calls | n/a | Basescan links in [`evidence/README.md`](evidence/README.md) |
 
-`npm ci && npm test && npm run typecheck` needs no credentials. `check` and `report` also need Kite's CLI, but no wallet. Intent checks need `SERV_API_KEY`; without it they `HOLD`.
+### Quick check (about 3 minutes, no keys, nothing paid)
+
+Measured on a fresh clone with Node 24, no `.env` file and no API keys.
+
+| Step | Command | Time | Expected result |
+|---|---|---|---|
+| 1 | `npm ci` | ~5 s | installs, no errors |
+| 2 | `npm test` | ~2 s, offline | `Tests  12 passed (12)` |
+| 3 | `npm run -s typecheck` | ~2 s, offline | no output; exit `0` |
+| 4 | `npm run -s guard -- check 15fe9b33456ee3843e045c0d` | ~2 s, needs `ksearch` and network | first line starts `REFUSE  GET api.sitecheck-api.workers.dev /api/validate`, then `- price_drift: asks $0.002 vs listed $0.001 (2.00x)`; exit `2` |
+| 5 | `npm run -s guard -- check 064eadae0eb4a78c7864f5f3 --body '{"value":"ff","from":16,"to":10}'` | ~2 s, needs `ksearch` and network | `ALLOW  POST agent402.tools /api/base-convert …`; exit `0` |
+| 6 | step 5 plus `--intent "Convert the hex value ff to decimal"` | ~2 s | without `SERV_API_KEY`: `HOLD …` with `- intent_unclear: SERV: SERV_API_KEY is not set`; exit `3`. This is the fail-closed path, not an error. With a key: `ALLOW`, exit `0` |
+
+Steps 4–6 read live endpoints, so their output can change if a seller changes its price; the committed receipts in [`evidence/receipts/`](evidence/receipts/) show the Nov 4 results. Each `check` also writes a machine-readable receipt to `.signoff/receipts/<time>-<catalogId>.json` and prints its path.
+
+Exit codes: `0` allow or paid, `2` refused, `3` held, `1` error.
 
 ## The problem, measured on Kite's own catalog
 
