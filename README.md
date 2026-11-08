@@ -40,7 +40,7 @@ In text:
 
 | Claim | Code | Check |
 |---|---|---|
-| Refuse and hold rules (price drift, over budget, payee change, retired, wrong asset, off-intent) | `decide()` in [`src/guard.ts`](src/guard.ts) | `npm test` (12 tests, no credentials) |
+| Refuse and hold rules (price drift, over budget, payee change, retired, wrong asset, off-intent) | `decide()` in [`src/guard.ts`](src/guard.ts) | `npm test` (offline, no credentials) |
 | A SERV verdict must quote the request or reply verbatim, or it becomes `unsure` and the payment is held | `validateFit()` and `servFit()` in [`src/guard.ts`](src/guard.ts) | [`test/guard.test.ts`](test/guard.test.ts) |
 | Pays only on `ALLOW`, through `kpass session execute` | `pay()` in [`src/guard.ts`](src/guard.ts); the `pay` command in [`scripts/guard.ts`](scripts/guard.ts) | Receipts with Base transactions in [`evidence/`](evidence/README.md) |
 | 24 of 165 `works` endpoints asked more than listed | `report()` in [`src/guard.ts`](src/guard.ts) | [`evidence/drift-report-*.json`](evidence/); rerun free with `npm run guard -- report` (live numbers will move as the catalog changes) |
@@ -53,7 +53,7 @@ Measured on a fresh clone with Node 24, no `.env` file and no API keys.
 | Step | Command | Time | Expected result |
 |---|---|---|---|
 | 1 | `npm ci` | ~5 s | installs, no errors |
-| 2 | `npm test` | ~2 s, offline | `Tests  12 passed (12)` |
+| 2 | `npm test` | ~2 s, offline | `Tests  21 passed (21)` |
 | 3 | `npm run -s typecheck` | ~2 s, offline | no output; exit `0` |
 | 4 | `npm run -s guard -- check 15fe9b33456ee3843e045c0d` | ~2 s, needs `ksearch` and network | first line starts `REFUSE  GET api.sitecheck-api.workers.dev /api/validate`, then `- price_drift: asks $0.002 vs listed $0.001 (2.00x)`; exit `2` |
 | 5 | `npm run -s guard -- check 064eadae0eb4a78c7864f5f3 --body '{"value":"ff","from":16,"to":10}'` | ~2 s, needs `ksearch` and network | `ALLOW  POST agent402.tools /api/base-convert …`; exit `0` |
