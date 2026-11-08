@@ -24,7 +24,7 @@ flowchart LR
 
 In text:
 1. The agent names a catalog endpoint (and, optionally, the user's request as `--intent`).
-2. Signoff sends the request **without paying** and reads the endpoint's live x402 payment request (HTTP `402 Payment Required`): price, payee address and asset.
+2. Signoff sends the request **without paying** and reads the endpoint's live x402 payment request (x402 is the pay-per-call protocol Passport uses: the endpoint answers HTTP `402 Payment Required` with its terms, and the client pays and retries): price, payee address and asset.
 3. It compares the price and asset with Kite's catalog listing, and the payee with the one pinned after the first successful payment (if any). A mismatch is a `REFUSE`. If it can't tell (no 402, terms it can't decode, a variable or unlisted price), it is a `HOLD`.
 4. If an intent is given, SERV Reasoning judges whether this exact request serves it. `no` is a `REFUSE`; `unsure` is a `HOLD`.
 5. Only on `ALLOW` does `pay` hand the call to `kpass session execute`, which pays within the user's Passport limits. Signoff then pins the payee and, if an intent was given, SERV checks the reply. `check` stops before paying and pins nothing.
@@ -184,7 +184,7 @@ npm run guard -- report
 
 Options:
 - `--max-usd` sets the per-call limit (default 0.02).
-- `--slippage-bps` sets the allowed price drift above the listing (default 0).
+- `--slippage-bps` sets the allowed price drift above the listing, in basis points (100 = 1%; default 0).
 - `--query` and `--body` override the listing's example input.
 
 Exit codes: `0` allowed or paid, `2` refused, `3` held, `1` error.
