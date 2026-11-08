@@ -162,7 +162,7 @@ Live examples from 2026-11-04 (`gpt-5.4-mini` via SERV):
 
 ## Quick start
 
-Requirements: Node 24, plus Kite's CLI: `curl -fsSL https://cli.gokite.ai/install.sh | bash` installs `kpass` and `ksearch`.
+Requirements: Node 24. `check` and `report` also need Kite's CLI: `curl -fsSL https://cli.gokite.ai/install.sh | bash` installs `kpass` and `ksearch`. `ksearch` reads the public catalog without a login (tested with an empty home folder). `npm test`, `npm run typecheck` and the files in `evidence/` need neither the CLI nor network access, so an agent sandbox that blocks `curl | bash` can still verify the decision rules and the published numbers.
 
 ```sh
 npm ci
