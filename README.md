@@ -10,7 +10,7 @@ Built for SERV Hackathon 02, Kite track. It uses SERV Reasoning for intent check
 
 [![Signoff demo: Kite lists an endpoint at $0.001; Passport paid $0.002 on Base. Click to watch the 1:25 demo on YouTube.](media/signoff-demo-poster.jpg)](https://youtu.be/9GDkkxlrAGA)
 
-[Watch the demo on YouTube](https://youtu.be/9GDkkxlrAGA), or download the [MP4](media/signoff-demo.mp4) (11 MB). It shows a real 2× charge that plain Passport paid on Nov 3, then a live run on Nov 4: the same call refused, an off-intent request refused by SERV, and a clean paid call with its receipt. Every terminal line in the video is real output, with cuts marked `⋯`.
+[Watch the demo on YouTube](https://youtu.be/9GDkkxlrAGA), download the [MP4](media/signoff-demo.mp4) (11 MB), or read the [transcript and scene list](media/signoff-demo-transcript.md). It shows a real 2× charge that plain Passport paid on Nov 3, then a live run on Nov 4: the same call refused, an off-intent request refused by SERV, and a clean paid call with its receipt. Every terminal line in the video is real output, with cuts marked `⋯`.
 
 ## For reviewers: each claim, its code and how to check it
 
