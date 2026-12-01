@@ -1,4 +1,9 @@
-# Signoff
+<h1>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/signoff-logo-dark.png" />
+    <img src="assets/signoff-logo.png" alt="Signoff" width="360" />
+  </picture>
+</h1>
 
 **Check what your agent is about to pay for before Passport pays.**
 
