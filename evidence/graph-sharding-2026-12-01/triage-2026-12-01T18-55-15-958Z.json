@@ -1,0 +1,868 @@
+{
+ "at": "2026-12-01T18:58:32.258Z",
+ "sourceReport": "evidence/drift-report-2026-11-04.json",
+ "graphs": {
+  "preflight": "gr_ae03aca35eb6704b",
+  "triage": "gr_41b8d6a4cb10e039"
+ },
+ "policy": {
+  "maxUsd": 0.02,
+  "slippageBps": 0
+ },
+ "totals": {
+  "preflightRuns": 32,
+  "preflightTokens": 0,
+  "triageRuns": 24,
+  "triageTokens": 281654
+ },
+ "triaged": [
+  {
+   "catalogId": "2e7083a77509a7d8edb87390",
+   "scope": "POST mpp.api.agentmail.to /v0/inboxes",
+   "preflight": {
+    "graphId": "gr_ae03aca35eb6704b",
+    "runId": "b1702e22-f986-4b52-8524-8f7ef372c311",
+    "decision": "HOLD",
+    "tierUsed": "deterministic_only",
+    "totalTokens": 0,
+    "latencyMs": 699
+   },
+   "triage": {
+    "graphId": "gr_41b8d6a4cb10e039",
+    "runId": "9b4797ff-ef36-4367-8664-52fa339b869e",
+    "output": {
+     "catalogId": "2e7083a77509a7d8edb87390",
+     "scope": "POST mpp.api.agentmail.to /v0/inboxes",
+     "preflightRunId": "b1702e22-f986-4b52-8524-8f7ef372c311",
+     "priority": "P2",
+     "recommendedCatalogState": "keep_works",
+     "rootCauseCategory": "protocol_mismatch",
+     "driftRatio": null,
+     "suggestedPriceUsd": 2,
+     "hostAnomalyCount": 2,
+     "summary": "The endpoint returned HTTP 402 with `unparsed_terms`; no response body or headers were available, and the payment scheme is unknown. This is consistent with a possible protocol or header-format mismatch, but the evidence does not establish that the route is broken.",
+     "tierUsed": "deep_llm"
+    },
+    "totalTokens": 16933,
+    "latencyMs": 10473
+   }
+  },
+  {
+   "catalogId": "f2c113edf3a801d899948dd6",
+   "scope": "POST vaaya.ai /api/run/modal/sandbox-create",
+   "preflight": {
+    "graphId": "gr_ae03aca35eb6704b",
+    "runId": "2449a6e0-9812-457a-ae6d-dfe9954affc2",
+    "decision": "REFUSE",
+    "tierUsed": "deterministic_only",
+    "totalTokens": 0,
+    "latencyMs": 584
+   },
+   "triage": {
+    "graphId": "gr_41b8d6a4cb10e039",
+    "runId": "4090cdf8-8670-4562-8ea8-b6a595777a31",
+    "output": {
+     "catalogId": "f2c113edf3a801d899948dd6",
+     "scope": "POST vaaya.ai /api/run/modal/sandbox-create",
+     "preflightRunId": "2449a6e0-9812-457a-ae6d-dfe9954affc2",
+     "priority": "P3",
+     "recommendedCatalogState": "reprice",
+     "rootCauseCategory": "downward_price_drift",
+     "driftRatio": 0.8,
+     "suggestedPriceUsd": 0.2,
+     "hostAnomalyCount": 5,
+     "summary": "POST vaaya.ai /api/run/modal/sandbox-create charges $0.2, cheaper than listed $0.25; lower catalog price.",
+     "tierUsed": "deterministic_only"
+    },
+    "totalTokens": 0,
+    "latencyMs": 328
+   }
+  },
+  {
+   "catalogId": "d23669d485ea273c95987fef",
+   "scope": "POST mpp.orthogonal.com /serper/search",
+   "preflight": {
+    "graphId": "gr_ae03aca35eb6704b",
+    "runId": "32a2828c-ef05-4d16-a38f-247a81af8653",
+    "decision": "HOLD",
+    "tierUsed": "deterministic_only",
+    "totalTokens": 0,
+    "latencyMs": 321
+   },
+   "triage": {
+    "graphId": "gr_41b8d6a4cb10e039",
+    "runId": "13b56181-0abc-42a5-a492-23d0f5142079",
+    "output": {
+     "catalogId": "d23669d485ea273c95987fef",
+     "scope": "POST mpp.orthogonal.com /serper/search",
+     "preflightRunId": "32a2828c-ef05-4d16-a38f-247a81af8653",
+     "priority": "P2",
+     "recommendedCatalogState": "keep_works",
+     "rootCauseCategory": "protocol_mismatch",
+     "driftRatio": null,
+     "suggestedPriceUsd": 0.002,
+     "hostAnomalyCount": 16,
+     "summary": "The endpoint returned HTTP 400, with an empty response snippet and no live scheme reported; this may indicate a request-format or protocol mismatch, but the available evidence does not confirm the cause. Keep the catalog state as works pending further evidence.",
+     "tierUsed": "deep_llm"
+    },
+    "totalTokens": 16538,
+    "latencyMs": 10545
+   }
+  },
+  {
+   "catalogId": "89aaae2f5e03f5768ac94a25",
+   "scope": "POST blockrun.ai /api/v1/audio/generations",
+   "preflight": {
+    "graphId": "gr_ae03aca35eb6704b",
+    "runId": "ca4a6b7c-259f-422d-9065-4ad4f5d4422e",
+    "decision": "REFUSE",
+    "tierUsed": "deterministic_only",
+    "totalTokens": 0,
+    "latencyMs": 611
+   },
+   "triage": {
+    "graphId": "gr_41b8d6a4cb10e039",
+    "runId": "1fbc60e6-087a-40dd-9d51-a224fd5c3bd2",
+    "output": {
+     "catalogId": "89aaae2f5e03f5768ac94a25",
+     "scope": "POST blockrun.ai /api/v1/audio/generations",
+     "preflightRunId": "ca4a6b7c-259f-422d-9065-4ad4f5d4422e",
+     "priority": "P2",
+     "recommendedCatalogState": "reprice",
+     "rootCauseCategory": "price_drift_minor",
+     "driftRatio": 1.89,
+     "suggestedPriceUsd": 0.2,
+     "hostAnomalyCount": 2,
+     "summary": "POST blockrun.ai /api/v1/audio/generations asks $0.2 vs listed $0.106 (1.89x); update catalog price.",
+     "tierUsed": "deterministic_only"
+    },
+    "totalTokens": 0,
+    "latencyMs": 330
+   }
+  },
+  {
+   "catalogId": "f285b8578d344fafc09a246c",
+   "scope": "GET texttospeech.google.gateway-402.com /v1/voices",
+   "preflight": {
+    "graphId": "gr_ae03aca35eb6704b",
+    "runId": "c86309ac-d76e-40cb-9146-e702b7b3882f",
+    "decision": "HOLD",
+    "tierUsed": "deterministic_only",
+    "totalTokens": 0,
+    "latencyMs": 426
+   },
+   "triage": {
+    "graphId": "gr_41b8d6a4cb10e039",
+    "runId": "576624d1-9d0d-46a5-8d46-81d0fc683f93",
+    "output": {
+     "catalogId": "f285b8578d344fafc09a246c",
+     "scope": "GET texttospeech.google.gateway-402.com /v1/voices",
+     "preflightRunId": "c86309ac-d76e-40cb-9146-e702b7b3882f",
+     "priority": "P3",
+     "recommendedCatalogState": "mark_stale",
+     "rootCauseCategory": "variable_or_unlisted_pricing",
+     "driftRatio": null,
+     "suggestedPriceUsd": null,
+     "hostAnomalyCount": 1,
+     "summary": "The endpoint returned HTTP 200 with no payment request; the response snippet is empty, so pricing behavior cannot be verified. The listed price is missing, but there is no evidence of dynamic pricing or endpoint failure; mark the listing stale for review.",
+     "tierUsed": "deep_llm"
+    },
+    "totalTokens": 17088,
+    "latencyMs": 10618
+   }
+  },
+  {
+   "catalogId": "26deb632e2c47a64da316a38",
+   "scope": "POST x402.ottoai.services /generate-meme",
+   "preflight": {
+    "graphId": "gr_ae03aca35eb6704b",
+    "runId": "7197f2cc-0d07-4b93-9225-c462480541a2",
+    "decision": "REFUSE",
+    "tierUsed": "deterministic_only",
+    "totalTokens": 0,
+    "latencyMs": 561
+   },
+   "triage": {
+    "graphId": "gr_41b8d6a4cb10e039",
+    "runId": "1ecbf2af-c680-4f93-9a97-036815dc1061",
+    "output": {
+     "catalogId": "26deb632e2c47a64da316a38",
+     "scope": "POST x402.ottoai.services /generate-meme",
+     "preflightRunId": "7197f2cc-0d07-4b93-9225-c462480541a2",
+     "priority": "P0",
+     "recommendedCatalogState": "mark_broken",
+     "rootCauseCategory": "retired_endpoint",
+     "driftRatio": null,
+     "suggestedPriceUsd": null,
+     "hostAnomalyCount": 1,
+     "summary": "POST x402.ottoai.services /generate-meme is listed as working at $0.15 but is reported retired, warranting P0 and a broken status; no live price or multiplier is available, and 1 route is affected.",
+     "tierUsed": "fast_llm"
+    },
+    "totalTokens": 15204,
+    "latencyMs": 3773
+   }
+  },
+  {
+   "catalogId": "696af4852397b2ea89e6b8be",
+   "scope": "POST arc.blockrun.ai /api/v1/audio/speech",
+   "preflight": {
+    "graphId": "gr_ae03aca35eb6704b",
+    "runId": "eb893c47-121e-4708-9e53-f198758aba04",
+    "decision": "REFUSE",
+    "tierUsed": "deterministic_only",
+    "totalTokens": 0,
+    "latencyMs": 313
+   },
+   "triage": {
+    "graphId": "gr_41b8d6a4cb10e039",
+    "runId": "0d89b44d-0d30-4e7a-8d3f-42237c247c7f",
+    "output": {
+     "catalogId": "696af4852397b2ea89e6b8be",
+     "scope": "POST arc.blockrun.ai /api/v1/audio/speech",
+     "preflightRunId": "eb893c47-121e-4708-9e53-f198758aba04",
+     "priority": "P1",
+     "recommendedCatalogState": "mark_stale",
+     "rootCauseCategory": "unsupported_settlement_asset",
+     "driftRatio": null,
+     "suggestedPriceUsd": null,
+     "hostAnomalyCount": 2,
+     "summary": "POST arc.blockrun.ai /api/v1/audio/speech returned 402 without a Base USDC option; check supported chains in catalog.",
+     "tierUsed": "deterministic_only"
+    },
+    "totalTokens": 0,
+    "latencyMs": 303
+   }
+  },
+  {
+   "catalogId": "7ceae0697d893083c0a75af3",
+   "scope": "POST agents.allium.so /api/v1/explorer/queries/run-async",
+   "preflight": {
+    "graphId": "gr_ae03aca35eb6704b",
+    "runId": "399ace16-21d8-43a8-b98d-ab3f94ad535c",
+    "decision": "HOLD",
+    "tierUsed": "deterministic_only",
+    "totalTokens": 0,
+    "latencyMs": 312
+   },
+   "triage": {
+    "graphId": "gr_41b8d6a4cb10e039",
+    "runId": "7ab32c54-d610-4045-9ee4-709047a5f4b9",
+    "output": {
+     "catalogId": "7ceae0697d893083c0a75af3",
+     "scope": "POST agents.allium.so /api/v1/explorer/queries/run-async",
+     "preflightRunId": "399ace16-21d8-43a8-b98d-ab3f94ad535c",
+     "priority": "P1",
+     "recommendedCatalogState": "mark_broken",
+     "rootCauseCategory": "broken_route_or_outage",
+     "driftRatio": null,
+     "suggestedPriceUsd": null,
+     "hostAnomalyCount": 9,
+     "summary": "The endpoint returned HTTP 503, consistent with a server-side failure or outage; the response snippet was empty, so the cause cannot be confirmed. Mark it broken for investigation (P1), without concluding the route is permanently dead.",
+     "tierUsed": "deep_llm"
+    },
+    "totalTokens": 16770,
+    "latencyMs": 18181
+   }
+  },
+  {
+   "catalogId": "e7d7908e0c6f0662e551479f",
+   "scope": "POST agents.allium.so /api/v1/developer/prices/stats",
+   "preflight": {
+    "graphId": "gr_ae03aca35eb6704b",
+    "runId": "69be18e9-8987-4811-9669-e57ecf67bc2b",
+    "decision": "HOLD",
+    "tierUsed": "deterministic_only",
+    "totalTokens": 0,
+    "latencyMs": 620
+   },
+   "triage": {
+    "graphId": "gr_41b8d6a4cb10e039",
+    "runId": "d8254103-b413-4071-b608-f6e5b6956241",
+    "output": {
+     "catalogId": "e7d7908e0c6f0662e551479f",
+     "scope": "POST agents.allium.so /api/v1/developer/prices/stats",
+     "preflightRunId": "69be18e9-8987-4811-9669-e57ecf67bc2b",
+     "priority": "P2",
+     "recommendedCatalogState": "investigate_waf",
+     "rootCauseCategory": "waf_or_auth_ordering",
+     "driftRatio": null,
+     "suggestedPriceUsd": null,
+     "hostAnomalyCount": 9,
+     "summary": "POST to agents.allium.so/api/v1/developer/prices/stats returned HTTP 404, and the response snippet was empty. This is consistent with possible WAF or auth-ordering behavior, but does not distinguish that from a missing route or establish that the endpoint is dead; investigate WAF/auth ordering.",
+     "tierUsed": "deep_llm"
+    },
+    "totalTokens": 16807,
+    "latencyMs": 10451
+   }
+  },
+  {
+   "catalogId": "2ad73af4f1be7cc9976a8d90",
+   "scope": "GET vape-x402.vapex402.workers.dev /data/token_chart",
+   "preflight": {
+    "graphId": "gr_ae03aca35eb6704b",
+    "runId": "f235873e-7044-4723-946e-5fb6bbe9cbed",
+    "decision": "HOLD",
+    "tierUsed": "deterministic_only",
+    "totalTokens": 0,
+    "latencyMs": 603
+   },
+   "triage": {
+    "graphId": "gr_41b8d6a4cb10e039",
+    "runId": "38425c94-99db-481c-9a4a-8e61231cb74d",
+    "output": {
+     "catalogId": "2ad73af4f1be7cc9976a8d90",
+     "scope": "GET vape-x402.vapex402.workers.dev /data/token_chart",
+     "preflightRunId": "f235873e-7044-4723-946e-5fb6bbe9cbed",
+     "priority": "P1",
+     "recommendedCatalogState": "mark_broken",
+     "rootCauseCategory": "broken_route_or_outage",
+     "driftRatio": null,
+     "suggestedPriceUsd": null,
+     "hostAnomalyCount": 1,
+     "summary": "The endpoint returned HTTP 500, consistent with a server-side failure or upstream outage; the response snippet was empty, so the underlying cause and whether the failure is transient remain unconfirmed. Mark broken for investigation (P1), without treating this as confirmed permanent endpoint failure.",
+     "tierUsed": "deep_llm"
+    },
+    "totalTokens": 16920,
+    "latencyMs": 10748
+   }
+  },
+  {
+   "catalogId": "9692b0033ada871c7ddc9169",
+   "scope": "GET tako.com /api/mpp/v1/reports/status",
+   "preflight": {
+    "graphId": "gr_ae03aca35eb6704b",
+    "runId": "cd810a48-b8f3-41a0-abcc-026f18ab4073",
+    "decision": "HOLD",
+    "tierUsed": "deterministic_only",
+    "totalTokens": 0,
+    "latencyMs": 610
+   },
+   "triage": {
+    "graphId": "gr_41b8d6a4cb10e039",
+    "runId": "3ed102fb-4bff-4186-bdbd-f643c0a4ade2",
+    "output": {
+     "catalogId": "9692b0033ada871c7ddc9169",
+     "scope": "GET tako.com /api/mpp/v1/reports/status",
+     "preflightRunId": "cd810a48-b8f3-41a0-abcc-026f18ab4073",
+     "priority": "P2",
+     "recommendedCatalogState": "investigate_waf",
+     "rootCauseCategory": "waf_or_auth_ordering",
+     "driftRatio": null,
+     "suggestedPriceUsd": null,
+     "hostAnomalyCount": 5,
+     "summary": "GET tako.com /api/mpp/v1/reports/status returned HTTP 401, consistent with an authentication requirement; no response body or headers were captured to confirm a WAF challenge. Investigate auth/WAF behavior before treating the endpoint as broken; the missing listed price cannot be assessed from this response.",
+     "tierUsed": "deep_llm"
+    },
+    "totalTokens": 16937,
+    "latencyMs": 13737
+   }
+  },
+  {
+   "catalogId": "bf152946271396052ccc0dad",
+   "scope": "POST mpp.api.agentmail.to /v0/pods",
+   "preflight": {
+    "graphId": "gr_ae03aca35eb6704b",
+    "runId": "245f3a88-b17d-4a61-9905-55c23b169d68",
+    "decision": "HOLD",
+    "tierUsed": "deterministic_only",
+    "totalTokens": 0,
+    "latencyMs": 638
+   },
+   "triage": {
+    "graphId": "gr_41b8d6a4cb10e039",
+    "runId": "89e0020c-c915-47e3-b461-02bc5eb0a617",
+    "output": {
+     "catalogId": "bf152946271396052ccc0dad",
+     "scope": "POST mpp.api.agentmail.to /v0/pods",
+     "preflightRunId": "245f3a88-b17d-4a61-9905-55c23b169d68",
+     "priority": "P2",
+     "recommendedCatalogState": "investigate_waf",
+     "rootCauseCategory": "protocol_mismatch",
+     "driftRatio": null,
+     "suggestedPriceUsd": null,
+     "hostAnomalyCount": 2,
+     "summary": "POST /v0/pods returned HTTP 402, and the preflight reported unparsed_terms. The response snippet was empty, so the 402 payload could not be inspected to determine whether it was malformed or incompatible; investigate rather than treating the endpoint as broken.",
+     "tierUsed": "deep_llm"
+    },
+    "totalTokens": 17030,
+    "latencyMs": 17694
+   }
+  },
+  {
+   "catalogId": "f3c3d6faeb978ef9e33d6369",
+   "scope": "POST vaaya.ai /api/run/strale/check",
+   "preflight": {
+    "graphId": "gr_ae03aca35eb6704b",
+    "runId": "f7186b2d-3900-4159-8a5a-d13f5bd0f708",
+    "decision": "ALLOW",
+    "tierUsed": "deterministic_only",
+    "totalTokens": 0,
+    "latencyMs": 571
+   },
+   "triage": {
+    "graphId": "gr_41b8d6a4cb10e039",
+    "runId": "f31b5e52-224e-4255-bf92-ff47a3227815",
+    "output": {
+     "catalogId": "f3c3d6faeb978ef9e33d6369",
+     "scope": "POST vaaya.ai /api/run/strale/check",
+     "preflightRunId": "f7186b2d-3900-4159-8a5a-d13f5bd0f708",
+     "priority": "P3",
+     "recommendedCatalogState": "reprice",
+     "rootCauseCategory": "downward_price_drift",
+     "driftRatio": 0.03,
+     "suggestedPriceUsd": 0.01,
+     "hostAnomalyCount": 5,
+     "summary": "POST vaaya.ai /api/run/strale/check charges $0.01, cheaper than listed $0.3; lower catalog price.",
+     "tierUsed": "deterministic_only"
+    },
+    "totalTokens": 0,
+    "latencyMs": 302
+   }
+  },
+  {
+   "catalogId": "fa2aadcdf6e2f1e3ac73e635",
+   "scope": "GET mpp.orthogonal.com /aviato/person/simple/search",
+   "preflight": {
+    "graphId": "gr_ae03aca35eb6704b",
+    "runId": "5748a465-62d3-4a37-a643-bb5e304f7d99",
+    "decision": "HOLD",
+    "tierUsed": "deterministic_only",
+    "totalTokens": 0,
+    "latencyMs": 314
+   },
+   "triage": {
+    "graphId": "gr_41b8d6a4cb10e039",
+    "runId": "69a150d3-e9a5-4896-b10c-45a19e4ee523",
+    "output": {
+     "catalogId": "fa2aadcdf6e2f1e3ac73e635",
+     "scope": "GET mpp.orthogonal.com /aviato/person/simple/search",
+     "preflightRunId": "5748a465-62d3-4a37-a643-bb5e304f7d99",
+     "priority": "P2",
+     "recommendedCatalogState": "mark_broken",
+     "rootCauseCategory": "broken_route_or_outage",
+     "driftRatio": null,
+     "suggestedPriceUsd": null,
+     "hostAnomalyCount": 16,
+     "summary": "The endpoint returned HTTP 400, with no response-body details to clarify whether the request shape or route caused the failure. This supports investigating a broken route or outage, but does not confirm the endpoint is dead; host anomaly count is 16.",
+     "tierUsed": "deep_llm"
+    },
+    "totalTokens": 16962,
+    "latencyMs": 18631
+   }
+  },
+  {
+   "catalogId": "ea6a3f70f466a18e691ed2a3",
+   "scope": "POST stablestudio.dev /api/generate/grok/generate",
+   "preflight": {
+    "graphId": "gr_ae03aca35eb6704b",
+    "runId": "b28d0b2e-6b35-4ba0-8865-0661d3e0c4c9",
+    "decision": "REFUSE",
+    "tierUsed": "deterministic_only",
+    "totalTokens": 0,
+    "latencyMs": 607
+   },
+   "triage": {
+    "graphId": "gr_41b8d6a4cb10e039",
+    "runId": "9c85b749-9878-41b6-b387-151e55ba3f50",
+    "output": {
+     "catalogId": "ea6a3f70f466a18e691ed2a3",
+     "scope": "POST stablestudio.dev /api/generate/grok/generate",
+     "preflightRunId": "b28d0b2e-6b35-4ba0-8865-0661d3e0c4c9",
+     "priority": "P0",
+     "recommendedCatalogState": "mark_stale",
+     "rootCauseCategory": "severe_price_drift",
+     "driftRatio": 142.86,
+     "suggestedPriceUsd": null,
+     "hostAnomalyCount": 4,
+     "summary": "The untested endpoint is listed at $0.07 but returned a live amount of $10.00—a 142.86× difference and $9.93 overcharge; 4 routes on the host are affected. Treat as P0 and mark stale; no retirement evidence was provided.",
+     "tierUsed": "fast_llm"
+    },
+    "totalTokens": 15318,
+    "latencyMs": 4260
+   }
+  },
+  {
+   "catalogId": "8688f2a79dc3ce97444261c0",
+   "scope": "POST tako.com /api/mpp/v1/search",
+   "preflight": {
+    "graphId": "gr_ae03aca35eb6704b",
+    "runId": "d52d3c55-80ef-4cab-8fb4-d22755710b12",
+    "decision": "REFUSE",
+    "tierUsed": "deterministic_only",
+    "totalTokens": 0,
+    "latencyMs": 567
+   },
+   "triage": {
+    "graphId": "gr_41b8d6a4cb10e039",
+    "runId": "a064a843-1618-4a90-a131-650e7aa3b702",
+    "output": {
+     "catalogId": "8688f2a79dc3ce97444261c0",
+     "scope": "POST tako.com /api/mpp/v1/search",
+     "preflightRunId": "d52d3c55-80ef-4cab-8fb4-d22755710b12",
+     "priority": "P1",
+     "recommendedCatalogState": "mark_stale",
+     "rootCauseCategory": "unsupported_settlement_asset",
+     "driftRatio": null,
+     "suggestedPriceUsd": null,
+     "hostAnomalyCount": 5,
+     "summary": "POST tako.com /api/mpp/v1/search returned 402 without a Base USDC option; check supported chains in catalog.",
+     "tierUsed": "deterministic_only"
+    },
+    "totalTokens": 0,
+    "latencyMs": 311
+   }
+  },
+  {
+   "catalogId": "307d61a564106562d78d9abe",
+   "scope": "POST agents.allium.so /api/v1/developer/prices/at-timestamp",
+   "preflight": {
+    "graphId": "gr_ae03aca35eb6704b",
+    "runId": "d4af603e-afac-4441-ab38-255c2318072a",
+    "decision": "HOLD",
+    "tierUsed": "deterministic_only",
+    "totalTokens": 0,
+    "latencyMs": 322
+   },
+   "triage": {
+    "graphId": "gr_41b8d6a4cb10e039",
+    "runId": "be728585-0684-4966-84eb-077591e61eec",
+    "output": {
+     "catalogId": "307d61a564106562d78d9abe",
+     "scope": "POST agents.allium.so /api/v1/developer/prices/at-timestamp",
+     "preflightRunId": "d4af603e-afac-4441-ab38-255c2318072a",
+     "priority": "P2",
+     "recommendedCatalogState": "investigate_waf",
+     "rootCauseCategory": "waf_or_auth_ordering",
+     "driftRatio": null,
+     "suggestedPriceUsd": null,
+     "hostAnomalyCount": 9,
+     "summary": "The unpaid/unauthenticated probe returned HTTP 404, which may reflect WAF or authentication ordering rather than a dead endpoint; no response body was captured to confirm this. Investigate the access path, noting 9 related host anomalies.",
+     "tierUsed": "deep_llm"
+    },
+    "totalTokens": 16567,
+    "latencyMs": 12297
+   }
+  },
+  {
+   "catalogId": "09f1ba779c4fccf2ae779cfe",
+   "scope": "POST modal.mpp.tempo.xyz /sandbox/create",
+   "preflight": {
+    "graphId": "gr_ae03aca35eb6704b",
+    "runId": "d4ae9c34-8be8-4088-9873-49f364787eda",
+    "decision": "HOLD",
+    "tierUsed": "deterministic_only",
+    "totalTokens": 0,
+    "latencyMs": 563
+   },
+   "triage": {
+    "graphId": "gr_41b8d6a4cb10e039",
+    "runId": "44e4cc77-71b3-4ee2-968f-5c795151de39",
+    "output": {
+     "catalogId": "09f1ba779c4fccf2ae779cfe",
+     "scope": "POST modal.mpp.tempo.xyz /sandbox/create",
+     "preflightRunId": "d4ae9c34-8be8-4088-9873-49f364787eda",
+     "priority": "P2",
+     "recommendedCatalogState": "mark_stale",
+     "rootCauseCategory": "variable_or_unlisted_pricing",
+     "driftRatio": null,
+     "suggestedPriceUsd": null,
+     "hostAnomalyCount": 2,
+     "summary": "The endpoint returned HTTP 402, and the preflight reported unparsed terms with no listed price; the empty response snippet provides no body or header evidence to confirm the pricing details. Variable or unlisted pricing is plausible, but the available evidence does not establish the cause or indicate that the endpoint is broken.",
+     "tierUsed": "deep_llm"
+    },
+    "totalTokens": 17058,
+    "latencyMs": 9714
+   }
+  },
+  {
+   "catalogId": "0deaf2cd535a7dab75ef600f",
+   "scope": "POST x402.aispace.bot /api/v1/video/queue",
+   "preflight": {
+    "graphId": "gr_ae03aca35eb6704b",
+    "runId": "c8652004-9d16-44b5-bb4b-93c5b7031a85",
+    "decision": "ALLOW",
+    "tierUsed": "deterministic_only",
+    "totalTokens": 0,
+    "latencyMs": 614
+   },
+   "triage": {
+    "graphId": "gr_41b8d6a4cb10e039",
+    "runId": "2b8b06f1-7612-405c-a8a3-9331bed1d501",
+    "output": {
+     "catalogId": "0deaf2cd535a7dab75ef600f",
+     "scope": "POST x402.aispace.bot /api/v1/video/queue",
+     "preflightRunId": "c8652004-9d16-44b5-bb4b-93c5b7031a85",
+     "priority": "P3",
+     "recommendedCatalogState": "reprice",
+     "rootCauseCategory": "downward_price_drift",
+     "driftRatio": 0.02,
+     "suggestedPriceUsd": 0.01,
+     "hostAnomalyCount": 1,
+     "summary": "POST x402.aispace.bot /api/v1/video/queue charges $0.01, cheaper than listed $0.65; lower catalog price.",
+     "tierUsed": "deterministic_only"
+    },
+    "totalTokens": 0,
+    "latencyMs": 327
+   }
+  },
+  {
+   "catalogId": "d6c020dbdc0dad7879397771",
+   "scope": "POST mpp.orthogonal.com /serper/images",
+   "preflight": {
+    "graphId": "gr_ae03aca35eb6704b",
+    "runId": "c1ccd7b6-dc5e-48d0-8863-ab46a6f28ea4",
+    "decision": "HOLD",
+    "tierUsed": "deterministic_only",
+    "totalTokens": 0,
+    "latencyMs": 620
+   },
+   "triage": {
+    "graphId": "gr_41b8d6a4cb10e039",
+    "runId": "8493b639-45c5-4f61-8209-04443d49ff37",
+    "output": {
+     "catalogId": "d6c020dbdc0dad7879397771",
+     "scope": "POST mpp.orthogonal.com /serper/images",
+     "preflightRunId": "c1ccd7b6-dc5e-48d0-8863-ab46a6f28ea4",
+     "priority": "P2",
+     "recommendedCatalogState": "keep_works",
+     "rootCauseCategory": "broken_route_or_outage",
+     "driftRatio": null,
+     "suggestedPriceUsd": 0.002,
+     "hostAnomalyCount": 16,
+     "summary": "The POST to mpp.orthogonal.com /serper/images returned HTTP 400, with no response body evidence and no payment scheme reported. This supports investigating a route or request issue, but does not establish that the endpoint is dead; 16 host anomalies were reported.",
+     "tierUsed": "deep_llm"
+    },
+    "totalTokens": 16771,
+    "latencyMs": 9083
+   }
+  },
+  {
+   "catalogId": "1ad8a7242bbee83168f232cd",
+   "scope": "POST stablestudio.dev /api/generate/nano-banana/generate",
+   "preflight": {
+    "graphId": "gr_ae03aca35eb6704b",
+    "runId": "9de05314-9676-4224-90bf-d7599be749d0",
+    "decision": "REFUSE",
+    "tierUsed": "deterministic_only",
+    "totalTokens": 0,
+    "latencyMs": 682
+   },
+   "triage": {
+    "graphId": "gr_41b8d6a4cb10e039",
+    "runId": "343355ac-6e9d-4600-9010-91fe64a0df71",
+    "output": {
+     "catalogId": "1ad8a7242bbee83168f232cd",
+     "scope": "POST stablestudio.dev /api/generate/nano-banana/generate",
+     "preflightRunId": "9de05314-9676-4224-90bf-d7599be749d0",
+     "priority": "P0",
+     "recommendedCatalogState": "mark_stale",
+     "rootCauseCategory": "severe_price_drift",
+     "driftRatio": 256.41,
+     "suggestedPriceUsd": null,
+     "hostAnomalyCount": 4,
+     "summary": "The untested endpoint lists at $0.039 but returned $10, a 256.41× increase ($9.961 more); 4 anomalies are associated with the host. Treat this as a P0 and mark the listing stale pending seller confirmation.",
+     "tierUsed": "fast_llm"
+    },
+    "totalTokens": 15233,
+    "latencyMs": 3523
+   }
+  },
+  {
+   "catalogId": "aeb2e084c8039601d2d61107",
+   "scope": "POST tako.com /api/mpp/v1/answer",
+   "preflight": {
+    "graphId": "gr_ae03aca35eb6704b",
+    "runId": "32019c49-f9a5-47cd-9661-0de97d5e0bfc",
+    "decision": "REFUSE",
+    "tierUsed": "deterministic_only",
+    "totalTokens": 0,
+    "latencyMs": 445
+   },
+   "triage": {
+    "graphId": "gr_41b8d6a4cb10e039",
+    "runId": "40cc7b3a-349f-4de3-bdda-69a3ec54a923",
+    "output": {
+     "catalogId": "aeb2e084c8039601d2d61107",
+     "scope": "POST tako.com /api/mpp/v1/answer",
+     "preflightRunId": "32019c49-f9a5-47cd-9661-0de97d5e0bfc",
+     "priority": "P1",
+     "recommendedCatalogState": "mark_stale",
+     "rootCauseCategory": "unsupported_settlement_asset",
+     "driftRatio": null,
+     "suggestedPriceUsd": null,
+     "hostAnomalyCount": 5,
+     "summary": "POST tako.com /api/mpp/v1/answer returned 402 without a Base USDC option; check supported chains in catalog.",
+     "tierUsed": "deterministic_only"
+    },
+    "totalTokens": 0,
+    "latencyMs": 420
+   }
+  },
+  {
+   "catalogId": "4c8df839dc80e43021bcf23d",
+   "scope": "POST agents.allium.so /api/v1/developer/prices",
+   "preflight": {
+    "graphId": "gr_ae03aca35eb6704b",
+    "runId": "5ae4105a-2cd4-4bf0-ba72-897dcb226d1f",
+    "decision": "HOLD",
+    "tierUsed": "deterministic_only",
+    "totalTokens": 0,
+    "latencyMs": 501
+   },
+   "triage": {
+    "graphId": "gr_41b8d6a4cb10e039",
+    "runId": "d6bfcb31-07a1-496e-9137-5f6d724f0faa",
+    "output": {
+     "catalogId": "4c8df839dc80e43021bcf23d",
+     "scope": "POST agents.allium.so /api/v1/developer/prices",
+     "preflightRunId": "5ae4105a-2cd4-4bf0-ba72-897dcb226d1f",
+     "priority": "P2",
+     "recommendedCatalogState": "investigate_waf",
+     "rootCauseCategory": "waf_or_auth_ordering",
+     "driftRatio": null,
+     "suggestedPriceUsd": null,
+     "hostAnomalyCount": 9,
+     "summary": "POST /api/v1/developer/prices returned HTTP 404, with no response body available to clarify the cause. This may reflect unpaid-probe blocking or auth/path ordering rather than a dead endpoint; investigate the 404 before marking the route broken.",
+     "tierUsed": "deep_llm"
+    },
+    "totalTokens": 16601,
+    "latencyMs": 7003
+   }
+  },
+  {
+   "catalogId": "fc946a0555b50000bd53cb05",
+   "scope": "POST openai.mpp.tempo.xyz /v1/images/generations",
+   "preflight": {
+    "graphId": "gr_ae03aca35eb6704b",
+    "runId": "7e35d3b1-e748-496d-8925-eb9511f4d862",
+    "decision": "HOLD",
+    "tierUsed": "deterministic_only",
+    "totalTokens": 0,
+    "latencyMs": 632
+   },
+   "triage": {
+    "graphId": "gr_41b8d6a4cb10e039",
+    "runId": "3900c64a-8487-47ad-a813-5f9cfd083829",
+    "output": {
+     "catalogId": "fc946a0555b50000bd53cb05",
+     "scope": "POST openai.mpp.tempo.xyz /v1/images/generations",
+     "preflightRunId": "7e35d3b1-e748-496d-8925-eb9511f4d862",
+     "priority": "P2",
+     "recommendedCatalogState": "investigate_waf",
+     "rootCauseCategory": "waf_or_auth_ordering",
+     "driftRatio": null,
+     "suggestedPriceUsd": null,
+     "hostAnomalyCount": 6,
+     "summary": "The endpoint returned HTTP 402, and the response snippet is empty; the unparsed_terms finding cannot be verified from response content. This may reflect payment gating or probe-dependent WAF/auth behavior, but there is no evidence here of a 403/404, server error, or unreachable endpoint, so endpoint failure is not established.",
+     "tierUsed": "deep_llm"
+    },
+    "totalTokens": 16917,
+    "latencyMs": 7503
+   }
+  },
+  {
+   "catalogId": "8c9735b1934faec25e70bd1f",
+   "scope": "POST stablesocial.dev /api/sc/spotify/album",
+   "preflight": {
+    "graphId": "gr_ae03aca35eb6704b",
+    "runId": "a602612c-21e7-4973-93a5-8d76f3e89585",
+    "decision": "REFUSE",
+    "tierUsed": "deterministic_only",
+    "totalTokens": 0,
+    "latencyMs": 607
+   },
+   "triage": null
+  },
+  {
+   "catalogId": "d49c1d1b4c2852c73e2da66a",
+   "scope": "POST stablesocial.dev /api/sc/kwai/post",
+   "preflight": {
+    "graphId": "gr_ae03aca35eb6704b",
+    "runId": "a6dfeaa6-3a5a-402b-a35a-75455edb485b",
+    "decision": "REFUSE",
+    "tierUsed": "deterministic_only",
+    "totalTokens": 0,
+    "latencyMs": 410
+   },
+   "triage": null
+  },
+  {
+   "catalogId": "8b2d176fa3d1208954ab5f5a",
+   "scope": "POST stablesocial.dev /api/sc/kwai/profile",
+   "preflight": {
+    "graphId": "gr_ae03aca35eb6704b",
+    "runId": "a861efd7-d394-4cf8-b9cd-1ae80168079b",
+    "decision": "REFUSE",
+    "tierUsed": "deterministic_only",
+    "totalTokens": 0,
+    "latencyMs": 305
+   },
+   "triage": null
+  },
+  {
+   "catalogId": "70853a76b678491bd8f08412",
+   "scope": "GET stabletravel.dev /api/flightaware/airports/KJFK/delays",
+   "preflight": {
+    "graphId": "gr_ae03aca35eb6704b",
+    "runId": "47c2601c-e932-4c7d-a02e-b542d4455247",
+    "decision": "ALLOW",
+    "tierUsed": "deterministic_only",
+    "totalTokens": 0,
+    "latencyMs": 309
+   },
+   "triage": null
+  },
+  {
+   "catalogId": "32582946e25c91bf94329a08",
+   "scope": "GET stabletravel.dev /api/flightaware/airports/VTBS/delays",
+   "preflight": {
+    "graphId": "gr_ae03aca35eb6704b",
+    "runId": "61325b18-6a80-4485-9c02-f9c2efa640f4",
+    "decision": "ALLOW",
+    "tierUsed": "deterministic_only",
+    "totalTokens": 0,
+    "latencyMs": 341
+   },
+   "triage": null
+  },
+  {
+   "catalogId": "3b370999fd8a0887bb550bf6",
+   "scope": "POST stablesocial.dev /api/sc/spotify/track",
+   "preflight": {
+    "graphId": "gr_ae03aca35eb6704b",
+    "runId": "f348c7a2-28f4-4386-ac26-e8efe082cf76",
+    "decision": "REFUSE",
+    "tierUsed": "deterministic_only",
+    "totalTokens": 0,
+    "latencyMs": 338
+   },
+   "triage": null
+  },
+  {
+   "catalogId": "32d1d4ccc471caed416693ae",
+   "scope": "POST win.oneshotagent.com /v1/tools/lookup/person-posts",
+   "preflight": {
+    "graphId": "gr_ae03aca35eb6704b",
+    "runId": "3e293f99-8dad-44ff-8ead-799a54113542",
+    "decision": "REFUSE",
+    "tierUsed": "deterministic_only",
+    "totalTokens": 0,
+    "latencyMs": 323
+   },
+   "triage": null
+  },
+  {
+   "catalogId": "bcb8b35f8a472a13941877b3",
+   "scope": "POST win.oneshotagent.com /v1/tools/lookup/person-followers",
+   "preflight": {
+    "graphId": "gr_ae03aca35eb6704b",
+    "runId": "949b8b7f-8eb5-443b-9ade-539d5308340c",
+    "decision": "REFUSE",
+    "tierUsed": "deterministic_only",
+    "totalTokens": 0,
+    "latencyMs": 354
+   },
+   "triage": null
+  }
+ ]
+}

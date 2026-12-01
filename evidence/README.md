@@ -1,6 +1,10 @@
 # Evidence
 
-Every file here was written by the guard during real runs on 2026-11-04, against Kite's live catalog. Paid transactions are on Base mainnet and can be checked on Basescan.
+Every file here, apart from the [`graph-sharding-2026-12-01/`](graph-sharding-2026-12-01/README.md) folder, was written by the guard during real runs on 2026-11-04, against Kite's live catalog. Paid transactions are on Base mainnet and can be checked on Basescan.
+
+## Graph Sharding runs (2026-12-01)
+
+[`graph-sharding-2026-12-01/`](graph-sharding-2026-12-01/README.md) holds the receipts, the catalog-triage output and OpenServ Console captures from the Graph Sharding runs on 2026-12-01. No new payment was made that day; three of its receipts re-audit the Nov 4 payments below through Graph 2.
 
 ## Drift reports (free, nothing paid)
 

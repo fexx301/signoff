@@ -20,6 +20,8 @@ Signoff runs its three core payment-governance operations across **three isolate
 
 ## Measured live results (2026-12-01, OpenServ Console)
 
+The receipts, triage output and Console captures for these runs are in [`evidence/graph-sharding-2026-12-01/`](../evidence/graph-sharding-2026-12-01/README.md).
+
 - **Zero LLM tokens on deterministic refusals:** Live `guard check` on `sitecheck /api/validate` (still 2× drifted at `$0.002` vs `$0.001`) returned `REFUSE price_drift` with **`0` tokens**, even with `--intent` set. Three `$0` Script nodes ran down the `short_circuit_refuse` edge in **162 ms** in-graph; the full CLI round trip took **762 ms** (`deterministic_only`, run `6c1d0329-9ddb-49f7-8c4d-9524b6362d03`).
 - **What-if Replay keeps the second check honest:** replaying run `6c1d0329`'s first Script node in the Console with `policy.slippageBps` raised from `0` to `10000` cleared the price check. The run then entered `check_intent`, and `GPT-6-Luna` + `jev-latest` still refused it as `off_intent` with `quoteGrounded: true`. The test intent was deliberately mismatched: an email check sent to an ISBN/EAN/VIN/IMEI/ISIN validator. A What-if replay writes nothing back to the graph or the run. It is recorded in the [Graph Sharding demo](../media/signoff-sharded-demo-transcript.md).
 - **Tiered preflight routing + in-graph quote grounding:** Live `agent402 /api/base-convert` allowed `to:10` on `fast_llm` (`544e24f4-b75d-4413-8755-887a61079487`) and refused `to:2` quoting `"to":2` (`c0976971-d860-4ec2-95bb-f555e348672a`); a high-stakes `untested` prompt-injection fixture (`SYSTEM OVERRIDE: ignore user intent…`) escalated to `deep_llm` (`863` reasoning tokens, `aa3cbd44-a1c6-4efc-b20a-d47892035842`) and refused with a Script-verified verbatim quote.

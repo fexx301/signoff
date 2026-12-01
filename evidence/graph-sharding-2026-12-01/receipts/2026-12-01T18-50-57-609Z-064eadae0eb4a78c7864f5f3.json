@@ -1,0 +1,109 @@
+{
+ "at": "2026-12-01T18:50:57.609Z",
+ "listing": {
+  "id": "064eadae0eb4a78c7864f5f3",
+  "scope": "POST agent402.tools /api/base-convert",
+  "method": "POST",
+  "url": "https://agent402.tools/api/base-convert",
+  "priceUsd": 0.001,
+  "state": "works",
+  "example": {
+   "query": null,
+   "body": {
+    "value": "ff",
+    "from": 16,
+    "to": 2
+   }
+  },
+  "job": "Agent402 Tools: convert: integer between number bases (radix 2-36)",
+  "inputs": "value (body, required), from (body, required), to (body, required)",
+  "promised": "decimal, result"
+ },
+ "listingHash": "sha256:97431bc3961811b8bda6e80682e5cb41d05d72dbddfcd4da9d55e9d0dd81c7b1",
+ "input": {
+  "query": null,
+  "body": {
+   "value": "ff",
+   "from": 16,
+   "to": 10
+  }
+ },
+ "checked": {
+  "http": 402,
+  "offer": {
+   "network": "eip155:8453",
+   "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+   "scheme": "exact",
+   "amountUsd": 0.001,
+   "payTo": "0xabf4fabd7c416fb67202e5f9002389fc75e2a9d0"
+  },
+  "otherOffers": 16
+ },
+ "intent": "Convert the hex value ff to decimal",
+ "fit": {
+  "verdict": "yes",
+  "reason": "The request converts the specified hexadecimal value to decimal.",
+  "evidence": "\"value\":\"ff\",\"from\":16,\"to\":10",
+  "model": "graph:fast_llm"
+ },
+ "decision": {
+  "decision": "ALLOW",
+  "reasons": [],
+  "notes": [
+   {
+    "code": "payee_unpinned",
+    "detail": "first use: 0xabf4fabd7c416fb67202e5f9002389fc75e2a9d0 will be pinned after a successful payment"
+   }
+  ]
+ },
+ "replyFit": {
+  "verdict": "yes",
+  "reason": "The reply converts hexadecimal ff to decimal and supplies both promised fields with the correct value 255.",
+  "evidence": "\"decimal\":255,\"result\":\"255\"",
+  "model": "graph:fast_llm"
+ },
+ "graphs": {
+  "preflight": {
+   "graphId": "gr_ae03aca35eb6704b",
+   "runId": "044a05df-f635-413d-ab06-635383e20e3b",
+   "tierUsed": "fast_llm",
+   "quoteGrounded": true,
+   "usage": {
+    "input_tokens": 8974,
+    "output_tokens": 206,
+    "total_tokens": 9180,
+    "cached_tokens": 4365,
+    "reasoning_tokens": 71
+   },
+   "latencyMs": 3617
+  },
+  "settlement": {
+   "graphId": "gr_8e7e77b586e527c5",
+   "runId": "63fde9dd-5c9e-41e2-a4c8-2a612c6b1069",
+   "deliveryStatus": "satisfied",
+   "pinAction": "pin_payee",
+   "paidDiffersFromChecked": false,
+   "settlementDeltaUsd": 0,
+   "missingPromisedFields": [],
+   "tierUsed": "fast_llm",
+   "quoteGrounded": true,
+   "auditNotes": [],
+   "usage": {
+    "input_tokens": 7128,
+    "output_tokens": 131,
+    "total_tokens": 7259,
+    "cached_tokens": 3236,
+    "reasoning_tokens": 31
+   },
+   "latencyMs": 3255
+  }
+ },
+ "paid": {
+  "ok": true,
+  "tx": "0x210b1a2f23e6f9859685d9d7018f22f425c327fbabfb270283b7a8308de4f2b7",
+  "amountUsd": 0.001,
+  "http": 200,
+  "replySha256": "sha256:886e45772dca02964893186ca6a6edb0a37adcbecdb573ea7402889612d47585",
+  "paidDiffersFromChecked": false
+ }
+}

@@ -69,7 +69,7 @@ flowchart LR
 - **Catalog triage (Graph 1 → Graph 3):** 32 Graph 1 checks at 0 tokens, then 24 real anomalies triaged (P0 3, P1 5, P2 12, P3 4; 7 at 0 tokens, 3 fast, 14 deep).
 - **Tradeoff:** a graph call adds about 0.7 s of network latency over a local check, in exchange for isolated shards, server-side run traces and Console observability. Without keys, or with `--local`, Signoff runs the same rules locally.
 
-Every run ID, the per-graph breakdown of Code, Decisions and Agent models, and the reproduction commands are in [`graphs/README.md`](graphs/README.md).
+Every run ID, the per-graph breakdown of Code, Decisions and Agent models, and the reproduction commands are in [`graphs/README.md`](graphs/README.md). The receipts, the triage output and the Console captures behind these numbers are committed in [`evidence/graph-sharding-2026-12-01/`](evidence/graph-sharding-2026-12-01/README.md).
 
 ## Demos
 
@@ -267,7 +267,7 @@ No customer has been asked yet. What is established is that the problem exists o
 
 ## Evidence in this repo
 
-`evidence/` holds two 2026-11-04 drift reports and the guard's receipts, with an index in [`evidence/README.md`](evidence/README.md): three paid ALLOW calls with Base transactions, the refusals (price drift, over budget, retired, off-intent, and a payee change shown with a hand-edited pin), and the two silent 2× charges from before the guard. Raw catalog data comes from Kite's public discovery service, and transactions can be checked on Basescan.
+`evidence/` holds two 2026-11-04 drift reports and the guard's receipts (plus the [2026-12-01 Graph Sharding runs](evidence/graph-sharding-2026-12-01/README.md)), with an index in [`evidence/README.md`](evidence/README.md): three paid ALLOW calls with Base transactions, the refusals (price drift, over budget, retired, off-intent, and a payee change shown with a hand-edited pin), and the two silent 2× charges from before the guard. Raw catalog data comes from Kite's public discovery service, and transactions can be checked on Basescan.
 
 The findings were sent to Kite through Passport's agent feedback channel on 2026-11-04; the submitted text is in [`evidence/kite-feedback-2026-11-04.txt`](evidence/kite-feedback-2026-11-04.txt).
 
