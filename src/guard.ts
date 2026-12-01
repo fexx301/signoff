@@ -11,7 +11,7 @@ export const BASE_USDC = "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913";
 export type Input = { query?: Record<string, unknown> | null; body?: unknown };
 export type Listing = { id: string; scope: string; method: string; url: string; priceUsd: number | null; state: string | null; example: Input; job?: string; inputs?: string; promised?: string };
 export type Offer = { network: string; asset: string; scheme: string; amountUsd: number; payTo: string };
-export type Live = { http: number | null; offer: Offer | null; otherOffers: number; error?: string };
+export type Live = { http: number | null; offer: Offer | null; otherOffers: number; error?: string; rawHeader?: string | null; rawBody?: string };
 export type Pin = { payTo: string; firstSeen: string };
 export type Reason = { code: string; detail: string };
 export type Decision = { decision: "ALLOW" | "REFUSE" | "HOLD"; reasons: Reason[]; notes: Reason[] };
@@ -131,8 +131,10 @@ export async function probe(listing: Listing, input: Input): Promise<Live> {
       headers: { "content-type": "application/json", "user-agent": "signoff-guard/0.1" },
       body: input.body === undefined || input.body === null ? undefined : JSON.stringify(input.body),
     });
-    const { offer, offers } = decodeChallenge(res.headers.get("payment-required"), await res.text());
-    return { http: res.status, offer, otherOffers: offers };
+    const rawHeader = res.headers.get("payment-required");
+    const rawBody = await res.text();
+    const { offer, offers } = decodeChallenge(rawHeader, rawBody);
+    return { http: res.status, offer, otherOffers: offers, rawHeader, rawBody };
   } catch (e: any) { return { http: null, offer: null, otherOffers: 0, error: String(e?.message ?? e) }; }
 }
 
@@ -159,10 +161,12 @@ export function pay(listing: Listing, input: Input, passportDir: string, idem: s
     http: p.status_code ?? null, reply: d?.x402?.parsed_response_body ?? d?.x402?.response_body ?? null, raw };
 }
 
-export function writeReceipt(dir: string, r: { listing: Listing; input: Input; live: Live; decision: Decision; paid?: Paid; intent?: string; fit?: Fit; replyFit?: Fit }) {
+export function writeReceipt(dir: string, r: { listing: Listing; input: Input; live: Live; decision: Decision; paid?: Paid; intent?: string; fit?: Fit; replyFit?: Fit; graphs?: Record<string, unknown> }) {
+  const checked = { http: r.live.http, offer: r.live.offer, otherOffers: r.live.otherOffers, ...(r.live.error ? { error: r.live.error } : {}) };
   const rec = {
     at: new Date().toISOString(), listing: r.listing, listingHash: sha(JSON.stringify(r.listing)), input: r.input,
-    checked: r.live, intent: r.intent ?? null, fit: r.fit ?? null, decision: r.decision, replyFit: r.replyFit ?? null,
+    checked, intent: r.intent ?? null, fit: r.fit ?? null, decision: r.decision, replyFit: r.replyFit ?? null,
+    ...(r.graphs ? { graphs: r.graphs } : {}),
     paid: r.paid && { ok: r.paid.ok, tx: r.paid.tx, amountUsd: r.paid.amountUsd, http: r.paid.http, replySha256: sha(JSON.stringify(r.paid.reply ?? null)),
       // kpass refetches the 402 before signing, so a price that moved after the check shows up here.
       paidDiffersFromChecked: r.paid.amountUsd !== null && r.live.offer !== null && Math.abs(r.paid.amountUsd - r.live.offer.amountUsd) > 1e-9 },
