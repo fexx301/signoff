@@ -1,0 +1,47 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "preflightRunId",
+    "listing",
+    "checkedOffer",
+    "paid",
+    "userIntent"
+  ],
+  "properties": {
+    "preflightRunId": { "type": ["string", "null"] },
+    "listing": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "scope", "job", "promised"],
+      "properties": {
+        "id": { "type": "string" },
+        "scope": { "type": "string" },
+        "job": { "type": "string" },
+        "promised": { "type": "string" }
+      }
+    },
+    "checkedOffer": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "required": ["amountUsd", "payTo"],
+      "properties": {
+        "amountUsd": { "type": "number" },
+        "payTo": { "type": "string" }
+      }
+    },
+    "paid": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["ok", "tx", "amountUsd", "http", "replyText"],
+      "properties": {
+        "ok": { "type": "boolean" },
+        "tx": { "type": ["string", "null"] },
+        "amountUsd": { "type": ["number", "null"] },
+        "http": { "type": ["integer", "null"] },
+        "replyText": { "type": "string" }
+      }
+    },
+    "userIntent": { "type": ["string", "null"] }
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "catalogId",
+    "scope",
+    "catalogState",
+    "listedUsd",
+    "preflightRunId",
+    "preflightDecision",
+    "reasonCodes",
+    "noteCodes",
+    "liveHttp",
+    "liveAmountUsd",
+    "liveScheme",
+    "responseSnippet",
+    "hostAnomalyCount"
+  ],
+  "properties": {
+    "catalogId": { "type": "string" },
+    "scope": { "type": "string" },
+    "catalogState": { "type": ["string", "null"] },
+    "listedUsd": { "type": ["number", "null"] },
+    "preflightRunId": { "type": ["string", "null"] },
+    "preflightDecision": {
+      "type": "string",
+      "enum": ["ALLOW", "REFUSE", "HOLD"]
+    },
+    "reasonCodes": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "noteCodes": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "liveHttp": { "type": ["integer", "null"] },
+    "liveAmountUsd": { "type": ["number", "null"] },
+    "liveScheme": { "type": ["string", "null"] },
+    "responseSnippet": { "type": "string" },
+    "hostAnomalyCount": { "type": "integer" }
+  }
+}

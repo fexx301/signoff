@@ -1,0 +1,45 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "catalogId",
+    "scope",
+    "preflightRunId",
+    "priority",
+    "recommendedCatalogState",
+    "rootCauseCategory",
+    "driftRatio",
+    "suggestedPriceUsd",
+    "hostAnomalyCount",
+    "summary",
+    "tierUsed"
+  ],
+  "properties": {
+    "catalogId": { "type": "string" },
+    "scope": { "type": "string" },
+    "preflightRunId": { "type": ["string", "null"] },
+    "priority": {
+      "type": "string",
+      "enum": ["P0", "P1", "P2", "P3"]
+    },
+    "recommendedCatalogState": {
+      "type": "string",
+      "enum": [
+        "keep_works",
+        "reprice",
+        "mark_stale",
+        "mark_broken",
+        "investigate_waf"
+      ]
+    },
+    "rootCauseCategory": { "type": "string" },
+    "driftRatio": { "type": ["number", "null"] },
+    "suggestedPriceUsd": { "type": ["number", "null"] },
+    "hostAnomalyCount": { "type": "integer" },
+    "summary": { "type": "string" },
+    "tierUsed": {
+      "type": "string",
+      "enum": ["deterministic_only", "fast_llm", "deep_llm"]
+    }
+  }
+}

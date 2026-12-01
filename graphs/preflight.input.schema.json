@@ -1,0 +1,79 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "listing",
+    "request",
+    "live",
+    "pin",
+    "policy",
+    "userIntent"
+  ],
+  "properties": {
+    "listing": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "scope",
+        "method",
+        "url",
+        "priceUsd",
+        "state",
+        "job",
+        "inputs",
+        "promised"
+      ],
+      "properties": {
+        "id": { "type": "string" },
+        "scope": { "type": "string" },
+        "method": { "type": "string" },
+        "url": { "type": "string" },
+        "priceUsd": { "type": ["number", "null"] },
+        "state": { "type": ["string", "null"] },
+        "job": { "type": "string" },
+        "inputs": { "type": "string" },
+        "promised": { "type": "string" }
+      }
+    },
+    "request": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["resolvedUrl", "bodyJson"],
+      "properties": {
+        "resolvedUrl": { "type": "string" },
+        "bodyJson": { "type": "string" }
+      }
+    },
+    "live": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["http", "paymentRequiredHeader", "responseBody", "error"],
+      "properties": {
+        "http": { "type": ["integer", "null"] },
+        "paymentRequiredHeader": { "type": ["string", "null"] },
+        "responseBody": { "type": "string" },
+        "error": { "type": ["string", "null"] }
+      }
+    },
+    "pin": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "required": ["payTo", "firstSeen"],
+      "properties": {
+        "payTo": { "type": "string" },
+        "firstSeen": { "type": "string" }
+      }
+    },
+    "policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["maxUsd", "slippageBps"],
+      "properties": {
+        "maxUsd": { "type": "number" },
+        "slippageBps": { "type": "number" }
+      }
+    },
+    "userIntent": { "type": ["string", "null"] }
+  }
+}

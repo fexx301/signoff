@@ -1,0 +1,77 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "decision",
+    "reasons",
+    "notes",
+    "offer",
+    "fit",
+    "tierUsed",
+    "quoteGrounded",
+    "driftRatio",
+    "highStakes"
+  ],
+  "properties": {
+    "decision": {
+      "type": "string",
+      "enum": ["ALLOW", "REFUSE", "HOLD"]
+    },
+    "reasons": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["code", "detail"],
+        "properties": {
+          "code": { "type": "string" },
+          "detail": { "type": "string" }
+        }
+      }
+    },
+    "notes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["code", "detail"],
+        "properties": {
+          "code": { "type": "string" },
+          "detail": { "type": "string" }
+        }
+      }
+    },
+    "offer": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "required": ["network", "asset", "scheme", "amountUsd", "payTo"],
+      "properties": {
+        "network": { "type": "string" },
+        "asset": { "type": "string" },
+        "scheme": { "type": "string" },
+        "amountUsd": { "type": "number" },
+        "payTo": { "type": "string" }
+      }
+    },
+    "fit": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "required": ["verdict", "reason", "evidence"],
+      "properties": {
+        "verdict": {
+          "type": "string",
+          "enum": ["yes", "no", "unsure"]
+        },
+        "reason": { "type": "string" },
+        "evidence": { "type": "string" }
+      }
+    },
+    "tierUsed": {
+      "type": "string",
+      "enum": ["deterministic_only", "fast_llm", "deep_llm"]
+    },
+    "quoteGrounded": { "type": ["boolean", "null"] },
+    "driftRatio": { "type": ["number", "null"] },
+    "highStakes": { "type": "boolean" }
+  }
+}

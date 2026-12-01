@@ -1,0 +1,64 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "preflightRunId",
+    "txHash",
+    "deliveryStatus",
+    "pinAction",
+    "paidDiffersFromChecked",
+    "settlementDeltaUsd",
+    "missingPromisedFields",
+    "replyFit",
+    "tierUsed",
+    "quoteGrounded",
+    "auditNotes"
+  ],
+  "properties": {
+    "preflightRunId": { "type": ["string", "null"] },
+    "txHash": { "type": ["string", "null"] },
+    "deliveryStatus": {
+      "type": "string",
+      "enum": [
+        "satisfied",
+        "unsatisfied",
+        "unclear",
+        "failed",
+        "race_drift",
+        "unverified_no_intent"
+      ]
+    },
+    "pinAction": {
+      "type": "string",
+      "enum": ["pin_payee", "hold_pin", "quarantine_payee", "do_not_pin"]
+    },
+    "paidDiffersFromChecked": { "type": "boolean" },
+    "settlementDeltaUsd": { "type": ["number", "null"] },
+    "missingPromisedFields": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "replyFit": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "required": ["verdict", "reason", "evidence"],
+      "properties": {
+        "verdict": {
+          "type": "string",
+          "enum": ["yes", "no", "unsure"]
+        },
+        "reason": { "type": "string" },
+        "evidence": { "type": "string" }
+      }
+    },
+    "tierUsed": {
+      "type": "string",
+      "enum": ["deterministic_only", "fast_llm", "deep_llm"]
+    },
+    "quoteGrounded": { "type": ["boolean", "null"] },
+    "auditNotes": {
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  }
+}
