@@ -81,12 +81,6 @@ In text:
 5. Only on `ALLOW` does `pay` hand the call to `kpass session execute`, which pays within the user's Passport limits. Signoff then pins the payee and, if an intent was given, SERV checks the reply. `check` stops before paying and pins nothing.
 6. Every decision writes a JSON receipt.
 
-## Result
-
-- On Kite's live catalog, 24 of 165 endpoints marked `works` asked more than their listed price (a 343-endpoint sample, two committed runs on 2026-11-04).
-- The sitecheck call that plain Passport paid at 2× on Nov 3 was refused by Signoff before payment on Nov 4 ([receipt](evidence/receipts/2026-11-04T08-16-21-981Z-15fe9b33456ee3843e045c0d.json)).
-- Three paid `ALLOW` calls on Base mainnet, each with a receipt ([evidence index](evidence/README.md)).
-
 ## Demos
 
 ### Graph Sharding demo (Expansion Round, 1:07)
@@ -128,9 +122,9 @@ Steps 4–6 read live endpoints, so their output can change if a seller changes 
 
 Exit codes: `0` allow or paid, `2` refused, `3` held, `1` error.
 
-### Longer check: the catalog report (about 1 minute, can run in the background)
+### Longer check: the catalog report (about 1 minute)
 
-`npm run -s guard -- report` sends about 343 unpaid requests to third-party endpoints (12 at a time) and takes about 50 seconds. It pays nothing. It prints a summary and writes every row to `.signoff/report-<time>.json`. The committed Nov 4 run printed:
+`npm run -s guard -- report` sends about 343 unpaid requests (about 50 seconds, nothing paid) and writes every row to `.signoff/report-<time>.json`. The committed Nov 4 run printed:
 
 ```
 343 endpoints from 39 search words; 310 checked, 33 skipped
@@ -141,7 +135,7 @@ marked "works" and checked: 165
   454.5x  POST stablestudio.dev /api/generate/grok/edit  listed $0.022 asks $10  [untested]
 ```
 
-`price_drift` under `marked "works"` is the "24 of 165" figure. A rerun queries the live catalog, so its counts can differ by a few as sellers change prices; the committed files [`evidence/drift-report-2026-11-04.json`](evidence/drift-report-2026-11-04.json) and [`evidence/drift-report-2026-11-04-0817.json`](evidence/drift-report-2026-11-04-0817.json) are the reference for the published numbers. In a sandbox with restricted network access, expect more skipped rows (catalog lookup failed) or `unreachable` holds (endpoint not reached).
+A rerun reads the live catalog, so counts can move by a few; the committed [`evidence/drift-report-2026-11-04.json`](evidence/drift-report-2026-11-04.json) is the reference. A sandbox with restricted network access shows more skipped rows.
 
 ### Don't run these during a review
 
@@ -150,8 +144,6 @@ marked "works" and checked: 165
 | `npm run guard -- pay …` | Spends real USDC on Base mainnet from the owner's Kite Passport session (on `ALLOW`). It uses the Passport login in `PASSPORT_DIR` (default: the current folder). Use `check` instead: same decision, nothing paid. |
 | `tsx scripts/audit-probe.ts` | Research script that pays catalog endpoints through a Passport session. It produced the Nov 3 transactions. |
 | `tsx scripts/arbiter-probe.ts` | Research script that signs a proposal to Kite's dev runtime with a local key file (`.kite-passport/keys/probe-buyer.key`, not in the repo). No money moves, but it needs the owner's Passport folder. |
-
-`python3 -I scripts/free-audit.py` is safe (unpaid requests only) but superseded by `report`.
 
 ## Event criteria and where the evidence is
 
@@ -178,18 +170,12 @@ On 2026-11-04 we sent unpaid requests to a 343-endpoint keyword sample of the ca
 - **Plain Passport paid a 2× charge silently.** Two sitecheck endpoints listed at $0.001 charged $0.002 each, with no warning:
   - [`0x45ea39ec…21fb`](https://basescan.org/tx/0x45ea39ec465d54a627fd86df1317c971a5d69cc034e01d9a981ca2eb919321fb)
   - [`0xa19a865d…35a8`](https://basescan.org/tx/0xa19a865dff80bccb65f12747c1b7a4718c5944b6b8b20925c0604cb5729835a8)
+- **Signoff refused the same call before payment the next day** ([receipt](evidence/receipts/2026-11-04T08-16-21-981Z-15fe9b33456ee3843e045c0d.json)).
 - The catalog records no expected payee, so Passport pays whatever `payTo` address the live 402 names.
 
 These are small amounts today. The point is structural: nothing between the listing and the signature compares them.
 
-Reproduce it yourself for free; no wallet is needed. You need Node 24 and Kite's CLI, which installs `kpass` and `ksearch`:
-
-```sh
-curl -fsSL https://cli.gokite.ai/install.sh | bash
-git clone https://github.com/fexx301/signoff && cd signoff
-npm ci
-npm run guard -- report
-```
+Reproduce it for free, with no wallet, using the [catalog report](#longer-check-the-catalog-report-about-1-minute) (setup in [Quick start](#quick-start)).
 
 ## What Signoff checks
 
@@ -295,8 +281,6 @@ No customer has been asked yet. What is established is that the problem exists o
 
 The findings were sent to Kite through Passport's agent feedback channel on 2026-11-04; the submitted text is in [`evidence/kite-feedback-2026-11-04.txt`](evidence/kite-feedback-2026-11-04.txt).
 
-`scripts/audit-probe.ts` and `scripts/free-audit.py` are the research scripts behind the first measurements. `scripts/arbiter-probe.ts` records a probe of Kite's agreement runtime. On dev it answered that the agreement surface is not yet live.
-
 ## Limits
 
 - **Small samples.** The catalog numbers come from a keyword sample (343 endpoints), checked once per run. Prices can change legitimately; the finding is that listings go stale, not that any seller misbehaved.
@@ -307,7 +291,7 @@ The findings were sent to Kite through Passport's agent feedback channel on 2026
 
 ## Repository history
 
-The first commits are an earlier prototype: a custodial acceptance-escrow processor. It was shelved because Passport could not pay a custom host and Kite runs its own escrow runtime. It has been removed from `main` so this branch holds only the guard. The full prototype, with passing tests, lives on the [`escrow-prototype`](https://github.com/fexx301/signoff/tree/escrow-prototype) branch (tag `escrow-prototype-v0`). Its tests include deliberately malicious prompt-injection fixtures, each labelled as adversarial test input.
+The first commits are a shelved escrow prototype (Passport couldn't pay a custom host, and Kite runs its own escrow). It lives on the [`escrow-prototype`](https://github.com/fexx301/signoff/tree/escrow-prototype) branch; its tests include labelled adversarial prompt-injection fixtures.
 
 ## License
 
