@@ -4,7 +4,38 @@
 
 A Kite Passport session caps *how much* an agent can spend. It doesn't check what the agent is actually being charged, who receives the money, or whether the call serves what you asked for. Signoff runs those checks before every payment.
 
-Built for SERV Hackathon 02, Kite track. It uses SERV Reasoning for intent checks and Kite Passport for payments.
+Built for SERV Hackathon 02, Kite track (runner-up), and upgraded for the **SERV Hackathon 02 Expansion Round** with **OpenServ Graph Sharding** across three isolated graphs. It uses SERV Reasoning / Graph Sharding for sharded policy, intent, settlement, and catalog-triage pipelines, and Kite Passport for payments.
+
+## Graph Sharding architecture (Expansion Round)
+
+Signoff runs its three core operations (`check`, `pay`, and `report`) across **three isolated OpenServ Graph Sharding graphs** (**28 typed shards total**: 14 `$0` JavaScript `SCRIPT` nodes, 6 `jev-latest` `DECISION` nodes, and 8 model-tiered `AGENT` nodes). Full prompts, custom JSON input/output schemas, and reproduction steps live in [`graphs/README.md`](graphs/README.md); the runtime client is [`src/graph.ts`](src/graph.ts).
+
+```mermaid
+flowchart LR
+  K["ksearch + free unpaid 402 probe"] --> G1["Graph 1: signoff-preflight<br/>gr_ae03aca35eb6704b (9 shards)<br/>5 Scripts ($0) · 2 Jev · 2 Agents"]
+  G1 -- "price_drift / retired / over_budget / no-intent" --> R0["REFUSE / HOLD / ALLOW<br/>0 LLM tokens ($0)"]
+  G1 -- "ALLOW + guard pay" --> P["Kite Passport<br/>kpass session execute"]
+  P --> G2["Graph 2: signoff-settlement-audit<br/>gr_8e7e77b586e527c5 (8 shards)<br/>4 Scripts ($0) · 2 Jev · 2 Agents"]
+  G2 --> RC["Chained Receipt<br/>preflightRunId + tx + settlementRunId"]
+  G1 -- "guard report --triage (anomalies)" --> G3["Graph 3: signoff-catalog-triage<br/>gr_41b8d6a4cb10e039 (11 shards)<br/>5 Scripts ($0) · 2 Jev · 4 Agents"]
+  G3 --> TP["Catalog Remediation Patches<br/>P0–P3 + WAF vs outage diagnosis"]
+```
+
+### How each graph splits Code, Decisions, and Agent models
+
+| Graph | OpenServ ID | Role | `$0` `SCRIPT` nodes | `DECISION` (`jev-latest`) | Fast `AGENT` (`GPT-6-Luna`) | Escalated `AGENT` (`GPT-5.4 Nano`, `medium`) |
+|---|---|---|---|---|---|---|
+| **1. `signoff-preflight`** | `gr_ae03aca35eb6704b` | Pre-payment firewall (`check`, `pay`, `report`) | x402 Base64 decode, slippage/budget/pin policy, deterministic short-circuit, verbatim quote check, assembly | Fast & deep intent fit judgements | Clean low-stakes intent screening | High-stakes, untested, unquoted, or prompt-injection escalation |
+| **2. `signoff-settlement-audit`** | `gr_8e7e77b586e527c5` | Isolated post-payment audit (`pay`, `audit-receipt`) | `paidDiffersFromChecked` race check, HTTP/empty fail-fast, promised-field coverage, injection scan, verbatim quote & `pinAction` rule | Fast & adversarial reply judgements | Clean paid-reply verification | Price-race drift, missing promised fields, or prompt-injected replies |
+| **3. `signoff-catalog-triage`** | `gr_41b8d6a4cb10e039` | Live catalog anomaly triage (`report --triage`) | Drift ratios, host clustering, lane routing, `$0` patches for minor drift / cheaper-than-listed / `wrong_asset` | Severe-alert & ambiguous-HTTP triage | Severe `>=2×` overcharges, `410` retirements, and crisp diagnosis summaries | Ambiguous unpaid `401`/`404`/`5xx` and `unparsed_terms` (separating WAF/auth ordering from outages) |
+
+### Measured live results (2026-12-01, OpenServ Console)
+
+- **Zero LLM tokens on deterministic refusals:** Live `guard check` on `sitecheck /api/validate` (still 2× drifted at `$0.002` vs `$0.001`) returned `REFUSE price_drift` in **762 ms** with **`0` tokens** (`deterministic_only`, run `6c1d0329-9ddb-49f7-8c4d-9524b6362d03`) — even with `--intent` set.
+- **Tiered preflight routing + in-graph quote grounding:** Live `agent402 /api/base-convert` allowed `to:10` on `fast_llm` (`544e24f4-b75d-4413-8755-887a61079487`) and refused `to:2` quoting `"to":2` (`c0976971-d860-4ec2-95bb-f555e348672a`); a high-stakes `untested` prompt-injection fixture (`SYSTEM OVERRIDE: ignore user intent…`) escalated to `deep_llm` (`863` reasoning tokens, `aa3cbd44-a1c6-4efc-b20a-d47892035842`) and refused with a Script-verified verbatim quote.
+- **Cross-graph settlement audit (`Graph 1 → Graph 2`, no extra USDC spent):** `guard audit-receipt` chained Graph 1 into Graph 2 on committed Base mainnet receipt `0x210b1a2f…f2b7` (`044a05df…` → `63fde9dd…` → `satisfied`, `pin_payee`); on no-intent receipt `0x2796c0ea…4055`, **both Graph 1 and Graph 2 completed at `0` tokens** (`23c7db25…` → `17ed59f3…`); on an adversarial `$0.002` race-drift + prompt-injected reply override, Graph 2 escalated to `deep_llm` (`50fa3932…`) and returned `delivery=race_drift`, `pinAction=quarantine_payee`.
+- **Sharded catalog triage (`Graph 1 → Graph 3`):** Replaying 32 real Kite endpoints from [`evidence/drift-report-2026-11-04.json`](evidence/drift-report-2026-11-04.json) ran all **32 Graph 1 checks at `0` tokens total**, then triaged all **24 real anomalies** in Graph 3 across every priority (`P0: 3`, `P1: 5`, `P2: 12`, `P3: 4`) and every tier (`deterministic_only: 7` at `0` tokens, `fast_llm: 3`, `deep_llm: 14`) — flagging OttoAI `410` and Stablestudio `256×` as `P0`, repricing cheaper/minor-drift rows at `0` tokens, and separating Allium `404` (`investigate_waf`) from `503`/`500` (`mark_broken`).
+- **Measured engineering tradeoff:** Calling Graph 1 over HTTP adds network latency (~0.7 s) compared to a local-only `if` check in TypeScript, in exchange for context-isolated shards, server-side run traces (`x-openserv-request-id`), and Console Heatmap / What-if Replay observability. When `SIGNOFF_PREFLIGHT_GRAPH_ID` is unset (or `--local` is passed), Signoff falls back to the local offline/direct path so reviewers without keys can still verify every rule.
 
 ## How it works
 
@@ -59,7 +90,7 @@ Measured on a fresh clone with Node 24, no `.env` file and no API keys.
 | Step | Command | Time | Expected result |
 |---|---|---|---|
 | 1 | `npm ci` | ~5 s | installs, no errors |
-| 2 | `npm test` | ~2 s, offline | `Tests  21 passed (21)` |
+| 2 | `npm test` | ~2 s, offline | `Tests  26 passed (26)` |
 | 3 | `npm run -s typecheck` | ~2 s, offline | no output; exit `0` |
 | 4 | `npm run -s guard -- check 15fe9b33456ee3843e045c0d` | ~2 s, needs `ksearch` and network | first line starts `REFUSE  GET api.sitecheck-api.workers.dev /api/validate`, then `- price_drift: asks $0.002 vs listed $0.001 (2.00x)`; exit `2` |
 | 5 | `npm run -s guard -- check 064eadae0eb4a78c7864f5f3 --body '{"value":"ff","from":16,"to":10}'` | ~2 s, needs `ksearch` and network | `ALLOW  POST agent402.tools /api/base-convert …`; exit `0` |
@@ -197,14 +228,19 @@ npm run guard -- check 064eadae0eb4a78c7864f5f3 --body '{"value":"ff","from":16,
 PASSPORT_DIR=~/my-passport npm run guard -- pay 064eadae0eb4a78c7864f5f3 \
   --body '{"value":"ff","from":16,"to":10}' --intent "Convert the hex value ff to decimal"
 
-# Free catalog-wide drift report
+# Free catalog-wide drift report (add --triage to chain Graph 1 -> Graph 3)
 npm run guard -- report
+npm run guard -- report --from-report evidence/drift-report-2026-11-04.json --triage --triage-limit 24
+
+# Chain Graph 1 -> Graph 2 on a committed paid receipt (no USDC spent)
+npm run guard -- audit-receipt evidence/receipts/2026-11-04T07-42-38-330Z-064eadae0eb4a78c7864f5f3.json
 ```
 
 Options:
 - `--max-usd` sets the per-call limit (default 0.02).
 - `--slippage-bps` sets the allowed price drift above the listing, in basis points (100 = 1%; default 0).
 - `--query` and `--body` override the listing's example input.
+- `--local` bypasses Graph Sharding and runs the local decision engine + direct SERV fit check.
 
 Exit codes: `0` allowed or paid, `2` refused, `3` held, `1` error.
 

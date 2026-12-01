@@ -15,6 +15,7 @@ Signoff is a TypeScript CLI (`scripts/guard.ts`, logic in `src/guard.ts`) that c
 
 ## Where things are
 
+- OpenServ Graph Sharding specs and IDs: `graphs/README.md` (runtime client in `src/graph.ts`).
 - Evidence index: `evidence/README.md` (drift reports, receipts, the feedback sent to Kite).
 - Demo video as text: `media/signoff-demo-transcript.md`.
 - Agent skill for using the guard: `skills/signoff-guard/SKILL.md`.

@@ -9,7 +9,7 @@ description: Route Kite Passport x402 payments through Signoff. Use instead of c
 
 1. Kite CLI (`kpass` and `ksearch`): `curl -fsSL https://cli.gokite.ai/install.sh | bash`. Then log in and get an approved spending session (`kpass session create …`) in the folder where you run your agent.
 2. Signoff: `git clone https://github.com/fexx301/signoff ~/signoff && cd ~/signoff && npm ci`
-3. For intent checks, put `SERV_API_KEY=…` (from https://console.openserv.ai) in `~/signoff/.env.local`. Without it, intent checks HOLD rather than guess.
+3. For intent checks and OpenServ Graph Sharding, put `SERV_API_KEY=…` (from https://console.openserv.ai) and optionally `SIGNOFF_PREFLIGHT_GRAPH_ID`, `SIGNOFF_SETTLEMENT_GRAPH_ID`, and `SIGNOFF_TRIAGE_GRAPH_ID` in `~/signoff/.env.local`. Without `SERV_API_KEY`, intent checks HOLD rather than guess.
 
 ## Every payment
 
