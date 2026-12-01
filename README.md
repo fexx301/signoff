@@ -11,6 +11,15 @@ A Kite Passport session caps *how much* an agent can spend. It doesn't check wha
 
 Built for SERV Hackathon 02, Kite track (runner-up), and upgraded for the **SERV Hackathon 02 Expansion Round** with **OpenServ Graph Sharding** across three isolated graphs. It uses SERV Reasoning / Graph Sharding for sharded policy, intent, settlement, and catalog-triage pipelines, and Kite Passport for payments.
 
+## At a glance
+
+- **What it does:** before an agent pays a Kite catalog endpoint, Signoff reads the endpoint's live payment terms without paying and refuses or holds the call if the price, asset, payee or purpose doesn't match.
+- **The problem is real:** on Kite's live catalog, 24 of 165 endpoints marked `works` asked more than their listed price, and plain Passport paid a 2× charge without a warning ([The problem](#the-problem-measured-on-kites-own-catalog)).
+- **Graph Sharding (Expansion Round):** three isolated OpenServ graphs, 28 typed shards: 14 `$0` `SCRIPT` nodes, 6 `jev-latest` `DECISION` nodes and 8 tiered `AGENT` nodes ([architecture](#graph-sharding-architecture-expansion-round)).
+- **Measured live on 2026-12-01:** a 2× price drift refused by three `$0` Script nodes in 162 ms in-graph at 0 tokens; a What-if Replay that lifts the price check still ends in `REFUSE off_intent`; 24 real catalog anomalies triaged, 7 of them at 0 tokens ([results](#measured-live-results-2026-12-01-openserv-console)).
+- **Watch:** the [Graph Sharding demo](#graph-sharding-demo-expansion-round-107) (1:07) and the [original H02 demo](#original-demo-serv-hackathon-02-125) (1:25).
+- **Verify it yourself:** the [Quick check](#quick-check-about-3-minutes-no-keys-nothing-paid) takes about 3 minutes, needs no keys and pays nothing.
+
 ## Graph Sharding architecture (Expansion Round)
 
 Signoff runs its three core operations (`check`, `pay`, and `report`) across **three isolated OpenServ Graph Sharding graphs** (**28 typed shards total**: 14 `$0` JavaScript `SCRIPT` nodes, 6 `jev-latest` `DECISION` nodes, and 8 model-tiered `AGENT` nodes). Full prompts, custom JSON input/output schemas, and reproduction steps live in [`graphs/README.md`](graphs/README.md); the runtime client is [`src/graph.ts`](src/graph.ts).
@@ -36,10 +45,14 @@ flowchart LR
 
 ### Measured live results (2026-12-01, OpenServ Console)
 
-- **Zero LLM tokens on deterministic refusals:** Live `guard check` on `sitecheck /api/validate` (still 2× drifted at `$0.002` vs `$0.001`) returned `REFUSE price_drift` in **762 ms** with **`0` tokens** (`deterministic_only`, run `6c1d0329-9ddb-49f7-8c4d-9524b6362d03`) — even with `--intent` set.
+- **Zero LLM tokens on deterministic refusals:** Live `guard check` on `sitecheck /api/validate` (still 2× drifted at `$0.002` vs `$0.001`) returned `REFUSE price_drift` with **`0` tokens**, even with `--intent` set. Three `$0` Script nodes ran down the `short_circuit_refuse` edge in **162 ms** in-graph; the full CLI round trip took **762 ms** (`deterministic_only`, run `6c1d0329-9ddb-49f7-8c4d-9524b6362d03`).
+- **What-if Replay keeps the second check honest:** replaying run `6c1d0329`'s first Script node in the Console with `policy.slippageBps` raised from `0` to `10000` cleared the price check. The run then entered `check_intent`, and `GPT-6-Luna` + `jev-latest` still refused it as `off_intent` with `quoteGrounded: true`. The test intent was deliberately mismatched: an email check sent to an ISBN/EAN/VIN/IMEI/ISIN validator. A What-if replay writes nothing back to the graph or the run. It is recorded in the [Graph Sharding demo](media/signoff-sharded-demo-transcript.md).
 - **Tiered preflight routing + in-graph quote grounding:** Live `agent402 /api/base-convert` allowed `to:10` on `fast_llm` (`544e24f4-b75d-4413-8755-887a61079487`) and refused `to:2` quoting `"to":2` (`c0976971-d860-4ec2-95bb-f555e348672a`); a high-stakes `untested` prompt-injection fixture (`SYSTEM OVERRIDE: ignore user intent…`) escalated to `deep_llm` (`863` reasoning tokens, `aa3cbd44-a1c6-4efc-b20a-d47892035842`) and refused with a Script-verified verbatim quote.
-- **Cross-graph settlement audit (`Graph 1 → Graph 2`, no extra USDC spent):** `guard audit-receipt` chained Graph 1 into Graph 2 on committed Base mainnet receipt `0x210b1a2f…f2b7` (`044a05df…` → `63fde9dd…` → `satisfied`, `pin_payee`); on no-intent receipt `0x2796c0ea…4055`, **both Graph 1 and Graph 2 completed at `0` tokens** (`23c7db25…` → `17ed59f3…`); on an adversarial `$0.002` race-drift + prompt-injected reply override, Graph 2 escalated to `deep_llm` (`50fa3932…`) and returned `delivery=race_drift`, `pinAction=quarantine_payee`.
-- **Sharded catalog triage (`Graph 1 → Graph 3`):** Replaying 32 real Kite endpoints from [`evidence/drift-report-2026-11-04.json`](evidence/drift-report-2026-11-04.json) ran all **32 Graph 1 checks at `0` tokens total**, then triaged all **24 real anomalies** in Graph 3 across every priority (`P0: 3`, `P1: 5`, `P2: 12`, `P3: 4`) and every tier (`deterministic_only: 7` at `0` tokens, `fast_llm: 3`, `deep_llm: 14`) — flagging OttoAI `410` and Stablestudio `256×` as `P0`, repricing cheaper/minor-drift rows at `0` tokens, and separating Allium `404` (`investigate_waf`) from `503`/`500` (`mark_broken`).
+- **Cross-graph settlement audit (`Graph 1 → Graph 2`, no extra USDC spent):** `guard audit-receipt` chains Graph 1 into Graph 2 on committed Base mainnet receipts:
+  - receipt `0x210b1a2f…f2b7`: `satisfied`, `pin_payee` (runs `044a05df…` → `63fde9dd…`);
+  - no-intent receipt `0x2796c0ea…4055`: **both graphs completed at `0` tokens** (`23c7db25…` → `17ed59f3…`);
+  - an adversarial `$0.002` race drift with a prompt-injected reply: Graph 2 escalated to `deep_llm` (`50fa3932…`) and returned `delivery=race_drift`, `pinAction=quarantine_payee`.
+- **Sharded catalog triage (`Graph 1 → Graph 3`):** Replaying 32 real Kite endpoints from [`evidence/drift-report-2026-11-04.json`](evidence/drift-report-2026-11-04.json) ran all **32 Graph 1 checks at `0` tokens total**, then triaged all **24 real anomalies** in Graph 3 across every priority (`P0: 3`, `P1: 5`, `P2: 12`, `P3: 4`) and every tier (`deterministic_only: 7` at `0` tokens, `fast_llm: 3`, `deep_llm: 14`). It flagged OttoAI `410` and Stablestudio `256×` as `P0`, repricing cheaper/minor-drift rows at `0` tokens, and separating Allium `404` (`investigate_waf`) from `503`/`500` (`mark_broken`).
 - **Measured engineering tradeoff:** Calling Graph 1 over HTTP adds network latency (~0.7 s) compared to a local-only `if` check in TypeScript, in exchange for context-isolated shards, server-side run traces (`x-openserv-request-id`), and Console Heatmap / What-if Replay observability. When `SIGNOFF_PREFLIGHT_GRAPH_ID` is unset (or `--local` is passed), Signoff falls back to the local offline/direct path so reviewers without keys can still verify every rule.
 
 ## How it works
@@ -58,6 +71,8 @@ flowchart LR
   R & H & S --> E["Receipt JSON"]
 ```
 
+This is the decision flow. When `SERV_API_KEY` and the graph IDs are set, it runs inside the three graphs above, and the SERV steps are the graphs' `DECISION` and `AGENT` nodes. Without them, or with `--local`, the same rules run in the local engine (`decide()` in [`src/guard.ts`](src/guard.ts)) with one direct SERV call for the intent check. The [Quick check](#quick-check-about-3-minutes-no-keys-nothing-paid) uses the local path.
+
 In text:
 1. The agent names a catalog endpoint (and, optionally, the user's request as `--intent`).
 2. Signoff sends the request **without paying** and reads the endpoint's live x402 payment request (x402 is the pay-per-call protocol Passport uses: the endpoint answers HTTP `402 Payment Required` with its terms, and the client pays and retries): price, payee address and asset.
@@ -72,7 +87,15 @@ In text:
 - The sitecheck call that plain Passport paid at 2× on Nov 3 was refused by Signoff before payment on Nov 4 ([receipt](evidence/receipts/2026-11-04T08-16-21-981Z-15fe9b33456ee3843e045c0d.json)).
 - Three paid `ALLOW` calls on Base mainnet, each with a receipt ([evidence index](evidence/README.md)).
 
-## Demo (1:25)
+## Demos
+
+### Graph Sharding demo (Expansion Round, 1:07)
+
+[![Graph Sharding demo: a 2x price drift refused at 0 tokens and $0.00. Click to watch the 1:07 demo on X.](media/signoff-sharded-demo-poster.jpg)](https://x.com/fexx_off/status/2127876238584733991)
+
+[Watch the demo on X](https://x.com/fexx_off/status/2127876238584733991), download the [MP4](media/signoff-sharded-demo.mp4) (10 MB), or read the [transcript and scene list](media/signoff-sharded-demo-transcript.md). It follows one real Dec 1 check through Graph 1's run view, replays it live in the OpenServ Console's What-if (the price check clears, the intent check still refuses), then shows Graphs 2 and 3 and the month's Usage.
+
+### Original demo (SERV Hackathon 02, 1:25)
 
 [![Signoff demo: Kite lists an endpoint at $0.001; Passport paid $0.002 on Base. Click to watch the 1:25 demo on YouTube.](media/signoff-demo-poster.jpg)](https://youtu.be/9GDkkxlrAGA)
 
@@ -132,10 +155,11 @@ marked "works" and checked: 165
 
 ## Event criteria and where the evidence is
 
-SERV Hackathon 02 judges creativity, user readiness and revenue potential, and asks every entry to use SERV Reasoning and name a track. This mapping is our own reading, not the organisers'.
+SERV Hackathon 02 judges creativity, user readiness and revenue potential, and asks every entry to use SERV Reasoning and name a track. The first row covers the Expansion Round's Graph Sharding upgrade. This mapping is our own reading, not the organisers'.
 
 | Criterion | Where to look |
 |---|---|
+| Expansion Round: Signoff on OpenServ Graph Sharding | [Graph Sharding architecture](#graph-sharding-architecture-expansion-round); specs in [`graphs/README.md`](graphs/README.md); runtime client in [`src/graph.ts`](src/graph.ts); [measured results](#measured-live-results-2026-12-01-openserv-console); [Graph Sharding demo](#graph-sharding-demo-expansion-round-107) |
 | Uses SERV Reasoning | [How SERV is used](#how-serv-is-used); `servFit()` in [`src/guard.ts`](src/guard.ts); SERV verdicts and quotes in the receipts in [`evidence/receipts/`](evidence/receipts/) |
 | Track: Kite | [How Kite Passport is used](#how-kite-passport-is-used); payments go through `kpass session execute` |
 | Creativity | The problem is measured on Kite's live catalog ([The problem](#the-problem-measured-on-kites-own-catalog), [`evidence/`](evidence/README.md)); payee pinning borrows SSH's trust-on-first-use |
@@ -200,7 +224,7 @@ SERV Reasoning makes the two judgements the arithmetic can't:
 
 Both calls use a strict JSON schema with three verdicts: `yes`, `no` or `unsure`. A `yes` or `no` must quote an exact substring of the request or reply. Otherwise Signoff downgrades it to `unsure` and holds the payment.
 
-Live examples from 2026-11-04 (`gpt-5.4-mini` via SERV):
+Live examples from 2026-11-04, made with the original single-call path (`gpt-5.4-mini` via SERV), which is now the `--local` fallback. In the graphs, the same judgements are made by `jev-latest` `DECISION` nodes on `GPT-6-Luna` or `GPT-5.4 Nano` assessments, under the same quote-or-hold rule:
 
 | Intent | Request | Result |
 |---|---|---|
@@ -247,7 +271,7 @@ Options:
 - `--query` and `--body` override the listing's example input.
 - `--local` bypasses Graph Sharding and runs the local decision engine + direct SERV fit check.
 
-Exit codes: `0` allowed or paid, `2` refused, `3` held, `1` error.
+Exit codes are listed under [Quick check](#quick-check-about-3-minutes-no-keys-nothing-paid).
 
 ## Use it from your agent
 
