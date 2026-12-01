@@ -4,7 +4,7 @@ Every file here, apart from the [`graph-sharding-2026-12-01/`](graph-sharding-20
 
 ## Graph Sharding runs (2026-12-01)
 
-[`graph-sharding-2026-12-01/`](graph-sharding-2026-12-01/README.md) holds the receipts, the catalog-triage output and OpenServ Console captures from the Graph Sharding runs on 2026-12-01. No new payment was made that day; three of its receipts re-audit the Nov 4 payments below through Graph 2.
+[`graph-sharding-2026-12-01/`](graph-sharding-2026-12-01/README.md) holds the receipts, the catalog-triage output and OpenServ Console captures from the Graph Sharding runs on 2026-12-01. It includes one live $0.001 payment through Graph 1 and Graph 2 end to end ([`0x71613f03…ae53`](https://basescan.org/tx/0x71613f034420dbda9958069d692cb5294bc15a812f3e029f479b97307437ae53)); three of its receipts re-audit the Nov 4 payments below through Graph 2.
 
 ## Drift reports (free, nothing paid)
 

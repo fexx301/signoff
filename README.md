@@ -65,6 +65,7 @@ flowchart LR
 
 - **0 tokens on deterministic refusals:** the sitecheck 2× drift was refused by three `$0` Script nodes in 162 ms in-graph (762 ms CLI round trip), run `6c1d0329-9ddb-49f7-8c4d-9524b6362d03`.
 - **What-if Replay:** lifting the price check (`policy.slippageBps` `0` → `10000`) still ends in `REFUSE off_intent` with a grounded quote. The test intent was deliberately mismatched with the endpoint.
+- **A live payment end to end (Graph 1 → Passport → Graph 2):** `guard pay` allowed the base-convert call on the fast tier, paid $0.001 on Base ([`0x71613f03…ae53`](https://basescan.org/tx/0x71613f034420dbda9958069d692cb5294bc15a812f3e029f479b97307437ae53)) through a 1-hour Passport session, and Graph 2 audited the reply as `satisfied` and pinned the payee, quoting `"decimal":255,"result":"255"`.
 - **Settlement audit (Graph 1 → Graph 2):** on committed Base mainnet receipts, a clean reply pins the payee, a no-intent receipt finishes at 0 tokens in both graphs, and a race-drift reply carrying a prompt injection quarantines the payee.
 - **Catalog triage (Graph 1 → Graph 3):** 32 Graph 1 checks at 0 tokens, then 24 real anomalies triaged (P0 3, P1 5, P2 12, P3 4; 7 at 0 tokens, 3 fast, 14 deep).
 - **Tradeoff:** a graph call adds about 0.7 s of network latency over a local check, in exchange for isolated shards, server-side run traces and Console observability. Without keys, or with `--local`, Signoff runs the same rules locally.

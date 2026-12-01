@@ -1,0 +1,105 @@
+{
+ "at": "2026-12-01T21:42:51.060Z",
+ "listing": {
+  "id": "064eadae0eb4a78c7864f5f3",
+  "scope": "POST agent402.tools /api/base-convert",
+  "method": "POST",
+  "url": "https://agent402.tools/api/base-convert",
+  "priceUsd": 0.001,
+  "state": "works",
+  "example": {
+   "query": null,
+   "body": {
+    "value": "ff",
+    "from": 16,
+    "to": 2
+   }
+  },
+  "job": "Agent402 Tools: convert: integer between number bases (radix 2-36)",
+  "inputs": "value (body, required), from (body, required), to (body, required)",
+  "promised": "decimal, result"
+ },
+ "listingHash": "sha256:97431bc3961811b8bda6e80682e5cb41d05d72dbddfcd4da9d55e9d0dd81c7b1",
+ "input": {
+  "query": null,
+  "body": {
+   "value": "ff",
+   "from": 16,
+   "to": 10
+  }
+ },
+ "checked": {
+  "http": 402,
+  "offer": {
+   "network": "eip155:8453",
+   "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+   "scheme": "exact",
+   "amountUsd": 0.001,
+   "payTo": "0xabf4fabd7c416fb67202e5f9002389fc75e2a9d0"
+  },
+  "otherOffers": 18
+ },
+ "intent": "Convert the hex value ff to decimal",
+ "fit": {
+  "verdict": "yes",
+  "reason": "The requested conversion matches the user's goal.",
+  "evidence": "\"value\":\"ff\",\"from\":16,\"to\":10",
+  "model": "graph:fast_llm"
+ },
+ "decision": {
+  "decision": "ALLOW",
+  "reasons": [],
+  "notes": []
+ },
+ "replyFit": null,
+ "graphs": {
+  "preflight": {
+   "graphId": "gr_ae03aca35eb6704b",
+   "runId": "d29bee65-26a6-423f-83e4-4035c0466a23",
+   "tierUsed": "fast_llm",
+   "quoteGrounded": true,
+   "driftRatio": 1,
+   "highStakes": false,
+   "usage": {
+    "input_tokens": 8971,
+    "output_tokens": 219,
+    "total_tokens": 9190,
+    "cached_tokens": 4365,
+    "reasoning_tokens": 89
+   },
+   "latencyMs": 5773
+  },
+  "settlement": {
+   "graphId": "gr_8e7e77b586e527c5",
+   "runId": "7df00c0a-e6fa-436f-bfca-e1c46adf1cbb",
+   "deliveryStatus": "failed",
+   "pinAction": "do_not_pin",
+   "paidDiffersFromChecked": false,
+   "settlementDeltaUsd": null,
+   "missingPromisedFields": [],
+   "tierUsed": "deterministic_only",
+   "quoteGrounded": null,
+   "auditNotes": [
+    "payment did not settle on-chain",
+    "paid HTTP status was null",
+    "paid response body was empty"
+   ],
+   "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_tokens": 0,
+    "cached_tokens": 0,
+    "reasoning_tokens": 0
+   },
+   "latencyMs": 575
+  }
+ },
+ "paid": {
+  "ok": false,
+  "tx": null,
+  "amountUsd": null,
+  "http": null,
+  "replySha256": "sha256:74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+  "paidDiffersFromChecked": false
+ }
+}
